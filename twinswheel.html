@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TwinswHeel case study, Ramez Saafi</title>
+  <meta name="description" content="My work at TwinswHeel: Angular apps, a Django backend and live communication with logistics robots.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hero case">
+  <header class="top wrap">
+    <a class="name" href="index.html">Ramez Saafi</a>
+    <nav aria-label="Main">
+      <a href="index.html#about">About</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <button class="theme" type="button" hidden>Dark mode</button>
+  </header>
+  <div class="wrap hello">
+    <h1>Robots, run from a web page</h1>
+    <p class="lead">My end-of-studies internship at TwinswHeel in Cahors, France, from March to September 2026.</p>
+  </div>
+</div>
+
+<main id="main">
+  <section class="wrap about">
+    <h2>The project</h2>
+    <div>
+      <p class="big">TwinswHeel makes robots that carry goods on their own. The platform manages the robot fleet and its missions.</p>
+      <p>It has three web apps and a Django backend. I worked on it as part of a team.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>My part</h2>
+    <dl class="rows">
+      <div><dt class="when">Web apps</dt><dd>I rebuilt the three Angular apps: urbanisTHe, rouTHing and fleeTH. They work on different screen sizes and in several languages, and they use the shared backend.</dd></div>
+      <div><dt class="when">Robots</dt><dd>I connected the platform to physical robots with MQTT and ROS2, so missions can be controlled live.</dd></div>
+      <div><dt class="when">Missions</dt><dd>I built screens to manage and control missions, with an interactive graph made with Cytoscape.js.</dd></div>
+      <div><dt class="when">Tests</dt><dd>I set up end-to-end tests, which use the apps the way a person does.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap about">
+    <h2>The hardest part</h2>
+    <div>
+      <p class="big">The hardest part was fleet management: coordinating many robots at the same time.</p>
+      <p>I worked on the fleet algorithms. They decide which robot takes a mission, which route it follows, and what happens when two robots need the same path.</p>
+      <p>I did this work from start to end: I designed the algorithms, wrote the code, connected it to the screens and tested it. The first versions had bugs, and I found and fixed them through testing.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>From the screen to the robot</h2>
+    <ol class="steps">
+      <li><b>Web apps</b>A person creates or controls a mission. Made with Angular.</li>
+      <li><b>Backend</b>It stores the data. Made with Django and PostgreSQL.</li>
+      <li><b>Messages</b>They travel live between the platform and the robots, with MQTT and EMQX.</li>
+      <li><b>Robot</b>It runs on ROS2.</li>
+    </ol>
+    <p class="note">This page has no company code, data or screenshots, because they belong to TwinswHeel.</p>
+    <p class="note"><a href="index.html#projects">Back to all projects</a></p>
+  </section>
+</main>
+
+<footer id="contact" class="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p><a class="mail" href="mailto:saafiramez@gmail.com">saafiramez@gmail.com</a></p>
+    <p class="links"><a href="https://github.com/RamezSaafi">GitHub</a> <a href="https://www.linkedin.com/in/ramez-saafi-b21750a1">LinkedIn</a></p>
+  </div>
+</footer>
+</body>
+</html>
