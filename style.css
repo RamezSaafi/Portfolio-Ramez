@@ -57,6 +57,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 12px; top: 12px; z-index: 5; padding: 10px 14px; background: #fff; color: #101a3c; border-radius: 8px; }
 main > section, .contact { scroll-margin-top: -76px; }
+.cards li { scroll-margin-top: 14px; }
+.cards li:target h4 { text-decoration: underline var(--yellow) 4px; text-underline-offset: 5px; }
 main > section { padding-top: clamp(80px, 10vw, 144px); }
 
 /* Header */
@@ -230,6 +232,7 @@ h2 + .project { margin-top: 44px; }
 .rover::after { content: ""; position: absolute; left: 8px; right: 8px; top: 26px; height: 4px; border: solid #fff; border-width: 0 3px; }
 .route h3 a { color: inherit; text-decoration: underline var(--link) 3px; text-underline-offset: 5px; }
 .route h3 a:hover { color: var(--link); }
+.route p a { padding: 6px 0; font-weight: 600; }
 .route h3 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); margin: 4px 0 6px; }
 .when { color: var(--soft); font-weight: 600; }
 
