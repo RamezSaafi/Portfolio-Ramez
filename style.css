@@ -37,9 +37,9 @@
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.6 var(--text); overflow-x: clip; overflow-wrap: break-word; }
-h1, h2, h3, p, dl, dd, ol, ul, pre, figure { margin: 0; padding: 0; }
+h1, h2, h3, h4, p, dl, dd, ol, ul, pre, figure { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
-h1, h2, h3 { font-family: var(--head); font-weight: 800; line-height: 1.05; text-wrap: balance; }
+h1, h2, h3, h4 { font-family: var(--head); font-weight: 800; line-height: 1.05; text-wrap: balance; }
 h1 { font-size: clamp(3.4rem, 6.6vw, 6rem); line-height: .95; letter-spacing: -.025em; }
 h2 { font-size: clamp(2.4rem, 4.6vw, 3.75rem); letter-spacing: -.02em; }
 a { color: var(--link); text-underline-offset: .22em; text-decoration-thickness: 2px; }
@@ -192,7 +192,7 @@ h2 + .project { margin-top: 44px; }
 .cards li { display: grid; grid-template-columns: 132px 1fr; column-gap: 28px; align-content: start; }
 .cards li > * { grid-column: 2; }
 .cards svg { grid-column: 1; grid-row: 1 / span 5; align-self: start; width: 132px; height: 142px; padding: 10px; border-radius: 24px; background: var(--tint); }
-.cards h3 { font-size: 1.5rem; margin-bottom: 6px; }
+.cards h4 { font-size: 1.5rem; margin-bottom: 6px; }
 .cards .stack { color: var(--soft); margin-top: 6px; }
 .cards .links { margin-top: 4px; }
 
@@ -202,7 +202,7 @@ h2 + .project { margin-top: 44px; }
 .pick button { border: 0; border-radius: 10px; padding: 9px 16px; font-weight: 700; color: var(--ink); background: var(--tint); }
 .pick button:hover { box-shadow: inset 0 0 0 2px var(--link); }
 .pick [aria-pressed="true"] { background: var(--blue); color: #fff; }
-.pick .heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .skills li { padding: 0 10px; border-radius: 8px; transition: background .2s, color .2s; }
 .skills .used { background: var(--yellow); color: #101a3c; }
 .skills .other { color: var(--soft); }
@@ -459,6 +459,6 @@ td b { color: var(--link); }
   .lane, .bar, .route li::before, .route li::after, .steps li::before, .steps li::after { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .lane { background: #e6ecff; }
   .bar { animation: none !important; }
-  h2, h3, .more, dt { break-after: avoid; }
+  h2, h3, h4, dt { break-after: avoid; }
   .project .text, .show, .screens, .cards li, .route li, .rows > *, .skills > div, .asks li, .steps li, .facts > div, .scan, .write, tr, svg { break-inside: avoid; }
 }

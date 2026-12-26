@@ -78,8 +78,9 @@
     copy.hidden = false;
     copy.addEventListener('click', function () {
       navigator.clipboard.writeText('saafiramez@gmail.com').then(function () {
-        copy.textContent = 'Copied';
-        setTimeout(function () { copy.textContent = 'Copy'; }, 2000);
+        var heard = document.querySelector('.mail .heard');   // for screen readers
+        copy.textContent = 'Copied'; heard.textContent = 'Email address copied';
+        setTimeout(function () { copy.textContent = 'Copy'; heard.textContent = ''; }, 2000);
       });
     });
   }
