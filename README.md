@@ -14,6 +14,7 @@ HTML, CSS and JavaScript, with no framework and no build step.
 | `twinswheel.html` | Case study of my internship at TwinswHeel |
 | `cargopilot.html` | How CargoPilot works |
 | `rusty-detect.html` | How my tool rusty-detect works |
+| `404.html` | Shown when an address doesn't exist |
 | `fleet.js` | The town and the robots: drawing, routes, and one robot at a time per stop |
 | `site.js` | Project screens, the rusty-detect race and the copy button |
 | `theme.js` | Light and dark mode |
