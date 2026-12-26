@@ -10,6 +10,11 @@
     return root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
   }
 
+  // Paper is white, so pages print in light mode.
+  var before;
+  addEventListener('beforeprint', function () { before = root.dataset.theme; root.dataset.theme = 'light'; });
+  addEventListener('afterprint', function () { if (before) root.dataset.theme = before; else delete root.dataset.theme; });
+
   document.addEventListener('DOMContentLoaded', function () {
     var button = document.querySelector('.theme');
     function label() { button.setAttribute('aria-label', isDark() ? 'Light mode' : 'Dark mode'); button.title = button.getAttribute('aria-label'); }

@@ -417,3 +417,48 @@ td b { color: var(--link); }
   .button, .theme, .key, .key button, .project, .project .links a, .tabs button, .pick button, .skills .used, .scan .secret, .scan .checked, .again, .mail, .copy, .find a, .asks li { border: 2px solid; }
   .lane, .bar, .rover { forced-color-adjust: none; }
 }
+@media print {   /* Browsers don't print backgrounds, so the text has to be dark */
+  @page { margin: 14mm; }
+  :root { --hero: #fff; --tint: #fff; --a1: #eaefff; }
+  .robots, .case, .desk, .cards, .asks { --b1: #eaefff; }
+  body { font-size: 11pt; }
+  .hero, .contact, .secrets, .terminal, .terminal b, .scan ol, .scan li, .button, .go .button, .project .links a, .find a { color: #101a3c !important; background: none !important; }
+  .top nav, .theme, .skip, .map, .button[href^="#"], .links a:not([href^="http"]), .tabs, .again, .copy, .pick, .rover, .next, .letter, .end { display: none !important; }
+  .wrap { width: 100%; }
+  .top.stuck { position: static; padding: 0; box-shadow: none; }
+  .hero { min-height: 0; padding-top: 0 !important; }
+  .first, .case .first { padding-block: 0; }
+  .first, .contact > .wrap:first-child { display: block; }
+  .case .scene, .robots .scene { max-height: 300px; min-height: 0; height: auto; }
+  h1 { font-size: 34pt !important; }
+  h2, .contact h2 { font-size: 22pt; }
+  main > section { padding-top: 36px; }
+  h2 + .project { margin-top: 20px; }
+  .asks li, .scan ol, .terminal { border: 1px solid #c5cde4; }
+  .asks { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .asks li { padding: 12px; }
+  .asks h3 { font-size: 13pt; }
+  .small { color: var(--soft); }
+  .desk { max-width: 260px; }
+  .terminal i { color: #b3261e; }
+  .project { grid-template-columns: 1fr; border-radius: 0; overflow: visible; }
+  .project .text, .show, .screens, .solo .screens { padding: 0 0 16px; }
+  .screens img { width: 100%; border-radius: 8px; box-shadow: 0 0 0 1px #c5cde4; }
+  .contact { margin-top: 40px; }
+  .write { padding: 0; }
+  .mail { padding: 0; margin-top: 12px; }
+  .mail a, .find a, .button { padding: 0; }
+  .find a { gap: 0; }
+  .find, .actions { display: grid; gap: 4px; }
+  .links a[href^="http"], .button, .find a { font-size: 10pt; }
+  .links a[href^="http"], .go .button { padding: 0 !important; }
+  .links a::after, .button::after, .find a::after { content: ": " attr(href); font-weight: 400; }
+  .find svg { display: none; }
+  .links { display: grid; gap: 2px; }
+  .skills .used, .skills .other { background: none; color: #101a3c; }
+  .lane, .bar, .route li::before, .route li::after, .steps li::before, .steps li::after { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .lane { background: #e6ecff; }
+  .bar { animation: none !important; }
+  h2, h3, .more, dt { break-after: avoid; }
+  .project .text, .show, .screens, .cards li, .route li, .rows > *, .skills > div, .asks li, .steps li, .facts > div, .scan, .write, tr, svg { break-inside: avoid; }
+}
