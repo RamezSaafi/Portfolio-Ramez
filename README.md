@@ -4,14 +4,16 @@ My personal website: who I am, my projects and how to contact me.
 
 ![Home page: a small town with yellow delivery robots](img/share.png)
 
-The first screen has a small town with a fleet of robots. Choose a stop, and the nearest robot delivers a package there.
+The first screen has a small town with a fleet of robots. Choose a stop, and the nearest robot delivers a package there. It works with a mouse, a touch screen or a keyboard (arrow keys, then Enter).
 
 ## How the robots avoid each other
 
-- **One robot per stop:** a robot holds the stop it is on and the next one on its way. Other robots can't enter a stop that is held, so two robots never meet.
-- **Route:** each robot takes the shortest free path, and looks for it again at every stop, because the other robots have moved.
-- **Blocked:** if there is no free path, the robot waits or steps aside, then tries again.
-- **Your delivery comes first:** a robot that stands in its way moves to another stop.
+- **One robot per stop:** a robot holds the stop it is on and the next one on its way. Other robots can't enter a stop that is held, so two robots never meet. See `leave` and `arrive`.
+- **Route:** each robot takes the shortest free path, and looks for it again at every stop, because the other robots have moved. See `route`, a breadth-first search.
+- **Blocked:** if there is no free path, the robot waits or steps aside, then tries again. See `stepAside`.
+- **Your delivery comes first:** a robot that stands in its way moves to another stop. See `stepAside` and `step`.
+
+These functions are in `fleet.js`.
 
 This is a small demo for the site. It has no code from the companies I worked with.
 
