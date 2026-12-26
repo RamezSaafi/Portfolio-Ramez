@@ -194,6 +194,11 @@
       }
     }
     if (b.rest > 0) { b.rest -= dt; return; }
+    if (b.giveWay) {   // a visitor's delivery needs this stop
+      b.giveWay = false;
+      var out = links[b.on].filter(function (m) { return held[m] === undefined; });
+      if (out.length) { leave(b, i, out[Math.floor(Math.random() * out.length)]); return; }
+    }
     if (b.goal === null) {
       var n = Math.floor(Math.random() * links.length);
       if (n === b.on || bots.some(function (o) { return o.goal === n || o.on === n; })) return;
@@ -202,10 +207,18 @@
     b.path = route(b.on, b.goal, i, false) || [];
     var next = b.path[0];
     if (next === undefined) {   // no free way: step aside, then try again
+      if (b.asked) {   // the robot in front gives way
+        var full = route(b.on, b.goal, i, true), front = full && bots[held[full[0]]];
+        if (front && !front.asked && front.to === null) { front.giveWay = true; front.rest = 0; }
+      }
       var free = links[b.on].filter(function (m) { return held[m] === undefined; });
       if (!free.length || Math.random() < .5) { b.rest = 250; return; }
       next = free[Math.floor(Math.random() * free.length)];
     }
+    leave(b, i, next);
+  }
+
+  function leave(b, i, next) {   // hold the next stop, then turn to it
     held[next] = i; b.to = next;
     b.dir = stops[next].x !== stops[b.on].x ? (stops[next].x > stops[b.on].x ? 'x' : '-x') : (stops[next].y > stops[b.on].y ? 'y' : '-y');
   }

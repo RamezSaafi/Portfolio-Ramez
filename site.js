@@ -1,6 +1,25 @@
 (function () {
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // The menu follows the page once the first screen is gone, and shows the current section
+  var top = document.querySelector('.top'), hero = document.querySelector('.hero');
+  var links = [].slice.call(top.querySelectorAll('nav a'));
+  var parts = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+  var here = !!document.getElementById('about');
+  function menu() {
+    var stuck = hero.getBoundingClientRect().bottom < 70;
+    if (stuck !== top.classList.contains('stuck')) {
+      hero.style.paddingTop = stuck ? top.offsetHeight + 'px' : '';   // keeps the page from jumping
+      top.classList.toggle('stuck', stuck);
+    }
+    if (!here) return;
+    var now = -1, end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    parts.forEach(function (p, i) { if (p.getBoundingClientRect().top < innerHeight * .4) now = i; });
+    if (end) now = links.length - 1;
+    links.forEach(function (a, i) { if (i === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('scroll', menu, { passive: true }); addEventListener('resize', menu); menu();
+
   // Screens of CargoPilot
   document.querySelectorAll('.screens').forEach(function (box) {
     var img = box.querySelector('img'), tabs = box.querySelectorAll('button');
