@@ -4,8 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TwinswHeel case study, Ramez Saafi</title>
-  <meta name="description" content="My work at TwinswHeel: Angular apps, a Django backend and live communication with logistics robots.">
+  <meta name="description" content="My work at TwinswHeel: Angular apps, fleet algorithms and live communication with logistics robots.">
   <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TwinswHeel case study, Ramez Saafi">
+  <meta property="og:description" content="My work at TwinswHeel: Angular apps, fleet algorithms and live communication with logistics robots.">
+  <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1528" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
@@ -52,10 +57,19 @@
   <section class="wrap about">
     <h2>The hardest part</h2>
     <div>
-      <p class="big">The hardest part was fleet management: coordinating many robots at the same time.</p>
-      <p>I worked on the fleet algorithms. They decide which robot takes a mission, which route it follows, and what happens when two robots need the same path.</p>
-      <p>I did this work from start to end: I designed the algorithms, wrote the code, connected it to the screens and tested it. The first versions had bugs, and I found and fixed them through testing.</p>
+      <p class="big">Fleet management: coordinating many robots at the same time.</p>
+      <p>I worked on the fleet algorithms from start to end: I designed them, wrote the code, connected it to the screens and tested it. The first versions had bugs, and I found and fixed them through testing.</p>
     </div>
+  </section>
+
+  <section class="wrap">
+    <h2>What the algorithms decide</h2>
+    <ul class="asks">
+      <li><svg viewBox="0 0 320 190" aria-hidden="true"><path class="road" d="M40 40H280V150H40ZM160 40V150"/><path class="way" d="M40 40H160V150M280 40V150H160"/><circle class="stop" cx="160" cy="40" r="7"/><circle class="stop" cx="40" cy="150" r="7"/><circle class="stop" cx="280" cy="150" r="7"/><circle class="goal" cx="160" cy="150" r="11"/><g transform="translate(40 40)"><g fill="#101a33" stroke="none"><rect x="-19" y="9" width="12" height="12" rx="6" style="fill:var(--wheel)"/><rect x="7" y="9" width="12" height="12" rx="6" style="fill:var(--wheel)"/></g><rect x="-25" y="-16" width="50" height="32" rx="10" fill="#fff" stroke="#101a33" stroke-width="3"/><rect x="-14" y="-9" width="28" height="16" rx="6" fill="#101a33"/><circle cx="-5" cy="-1" r="2.6" fill="#fff"/><circle cx="5" cy="-1" r="2.6" fill="#fff"/></g><g transform="translate(280 40)"><g fill="#101a33" stroke="none"><rect x="-19" y="9" width="12" height="12" rx="6" style="fill:var(--wheel)"/><rect x="7" y="9" width="12" height="12" rx="6" style="fill:var(--wheel)"/></g><rect x="-25" y="-16" width="50" height="32" rx="10" fill="#fff" stroke="#101a33" stroke-width="3"/><rect x="-14" y="-9" width="28" height="16" rx="6" fill="#101a33"/><circle cx="-5" cy="-1" r="2.6" fill="#fff"/><circle cx="5" cy="-1" r="2.6" fill="#fff"/></g></svg><h3>Which robot takes the mission?</h3><p>Several robots are free, and one of them has to go.</p></li>
+      <li><svg viewBox="0 0 320 190" aria-hidden="true"><path class="road" d="M40 40H280V150H40ZM160 40V150"/><path class="way" d="M40 150V40H280M40 150H280V40"/><circle class="stop" cx="40" cy="40" r="7"/><circle class="stop" cx="160" cy="40" r="7"/><circle class="stop" cx="160" cy="150" r="7"/><circle class="stop" cx="280" cy="150" r="7"/><circle class="goal" cx="280" cy="40" r="11"/><g transform="translate(40 150)"><g fill="#101a33" stroke="none"><rect x="-19" y="9" width="12" height="12" rx="6" style="fill:var(--wheel)"/><rect x="7" y="9" width="12" height="12" rx="6" style="fill:var(--wheel)"/></g><rect x="-25" y="-16" width="50" height="32" rx="10" fill="#ffc629" stroke="#101a33" stroke-width="3"/><rect x="-14" y="-9" width="28" height="16" rx="6" fill="#101a33"/><circle cx="-5" cy="-1" r="2.6" fill="#fff"/><circle cx="5" cy="-1" r="2.6" fill="#fff"/></g></svg><h3>Which route does it follow?</h3><p>There is more than one way to the same place.</p></li>
+      <li><svg viewBox="0 0 320 190" aria-hidden="true"><path class="road" d="M40 95H280M160 95V30M160 95V160"/><path class="way" d="M40 95H150M280 95H170"/><circle class="stop" cx="160" cy="30" r="7"/><circle class="stop" cx="160" cy="160" r="7"/><circle class="goal" cx="160" cy="95" r="11"/><g transform="translate(40 95)"><g fill="#101a33" stroke="none"><rect x="-19" y="9" width="12" height="12" rx="6" style="fill:var(--wheel)"/><rect x="7" y="9" width="12" height="12" rx="6" style="fill:var(--wheel)"/></g><rect x="-25" y="-16" width="50" height="32" rx="10" fill="#ffc629" stroke="#101a33" stroke-width="3"/><rect x="-14" y="-9" width="28" height="16" rx="6" fill="#101a33"/><circle cx="-5" cy="-1" r="2.6" fill="#fff"/><circle cx="5" cy="-1" r="2.6" fill="#fff"/></g><g transform="translate(280 95)"><g fill="#101a33" stroke="none"><rect x="-19" y="9" width="12" height="12" rx="6" style="fill:var(--wheel)"/><rect x="7" y="9" width="12" height="12" rx="6" style="fill:var(--wheel)"/></g><rect x="-25" y="-16" width="50" height="32" rx="10" fill="#fff" stroke="#101a33" stroke-width="3"/><rect x="-14" y="-9" width="28" height="16" rx="6" fill="#101a33"/><circle cx="-5" cy="-1" r="2.6" fill="#fff"/><circle cx="5" cy="-1" r="2.6" fill="#fff"/></g></svg><h3>Who goes first?</h3><p>Two robots need the same path at the same time.</p></li>
+    </ul>
+    <p class="note">Simplified drawings, not screens from the platform.</p>
   </section>
 
   <section class="wrap">

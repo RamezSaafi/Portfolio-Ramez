@@ -2,14 +2,15 @@
 (function () {
   var cv = document.querySelector('canvas'), g = cv.getContext('2d');
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cols, rows, gap, ox, oy, W, H, links, bots, held, colour;
+  var cols, rows, gap, ox, oy, W, H, links, bots, held, colour, over = -1;
+  var text = document.querySelector('.key p'), pause = document.querySelector('.pause');
   var CUT = [[1, 0, 2, 0], [3, 1, 3, 2], [0, 3, 1, 3], [4, 3, 4, 4], [2, 2, 2, 3], [5, 1, 6, 1]]; // missing streets
 
   // The map uses the colours of the page, so it follows light and dark mode.
   function paint() {
     var css = getComputedStyle(document.documentElement);
     colour = {};
-    ['road', 'bg', 'ink', 'link'].forEach(function (k) { colour[k] = css.getPropertyValue('--' + k).trim(); });
+    ['road', 'bg', 'ink', 'link', 'wheel'].forEach(function (k) { colour[k] = css.getPropertyValue('--' + k).trim(); });
   }
 
   function id(x, y) { return y * cols + x; }
@@ -53,6 +54,8 @@
     return null;
   }
 
+  function say(words) { text.textContent = words; }
+
   function send(goal) {
     var best = null, len = 1e9;
     bots.forEach(function (b, i) {
@@ -60,7 +63,9 @@
       var p = route(b.on, goal, i, true);
       if (p && p.length < len) { len = p.length; best = b; }
     });
-    if (!best || len === 0) return;
+    if (!best) { say('All the robots are busy. Try again in a moment.'); return; }
+    if (len === 0) { say('A robot is already there. Choose another stop.'); return; }
+    say('The nearest robot is on its way: ' + len + (len === 1 ? ' stop' : ' stops') + ' to go.');
     best.goal = goal; best.asked = true; best.load = true; best.path = []; best.rest = 0;
   }
 
@@ -70,7 +75,10 @@
       if (b.t < 1) return;
       if (held[b.on] === i) delete held[b.on];
       b.on = b.to; b.to = null; b.t = 0;
-      if (b.on === b.goal) { b.goal = null; b.path = []; b.rest = 900; b.load = false; b.asked = false; }
+      if (b.on === b.goal) {
+        if (b.asked) say('Delivered. Choose another stop.');
+        b.goal = null; b.path = []; b.rest = 900; b.load = false; b.asked = false;
+      }
     }
     if (b.rest > 0) { b.rest -= dt; return; }
     if (b.goal === null) {
@@ -93,7 +101,7 @@
     var a = at(b.on); if (b.to === null) return a;
     var z = at(b.to), k = ease(Math.min(b.t, 1)); return { x: a.x + (z.x - a.x) * k, y: a.y + (z.y - a.y) * k };
   }
-  function box(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+  function box(x, y, w, h, r) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); }
 
   function draw() {
     g.clearRect(0, 0, W, H); g.lineCap = 'round'; g.lineJoin = 'round';
@@ -111,11 +119,12 @@
       var a = at(n), who = bots.find(function (b) { return b.goal === n; });
       g.beginPath(); g.arc(a.x, a.y, who ? 11 : 8, 0, 7); g.fillStyle = who ? (who.asked ? '#ffc629' : colour.link) : colour.bg; g.fill();
       g.strokeStyle = colour.ink; g.lineWidth = 3; g.stroke();
+      if (n === over) { g.beginPath(); g.arc(a.x, a.y, 17, 0, 7); g.strokeStyle = '#f2a900'; g.stroke(); }
     });
     bots.forEach(function (b) {
       var p = where(b), s = gap > 80 ? 1 : .8;
       g.save(); g.translate(p.x, p.y); g.scale(s, s);
-      g.fillStyle = '#101a33'; box(-19, 10, 12, 12, 6); g.fill(); box(7, 10, 12, 12, 6); g.fill();
+      g.fillStyle = colour.wheel; box(-19, 10, 12, 12, 6); g.fill(); box(7, 10, 12, 12, 6); g.fill();
       g.lineWidth = 3; g.strokeStyle = '#101a33';
       if (b.load) { g.fillStyle = '#d39a5c'; box(-11, -30, 22, 16, 2); g.fill(); g.stroke(); }
       g.fillStyle = b.asked ? '#ffc629' : '#fff'; box(-25, -16, 50, 32, 10); g.fill(); g.stroke();
@@ -125,7 +134,7 @@
     });
   }
 
-  var last = 0, running = false;
+  var last = 0, running = false, seen = false, paused = false;
   function frame(now) {
     if (!running) return;
     var dt = Math.min(now - last, 50); last = now;
@@ -134,14 +143,35 @@
   }
   function skip(ms) { for (; ms > 0; ms -= 20) bots.forEach(function (b, i) { step(b, i, 20); }); }
 
-  cv.addEventListener('click', function (e) {
+  function drive() {
+    var go = seen && !paused && !still;
+    if (go && !running) requestAnimationFrame(function (n) { last = n; frame(n); });
+    running = go;
+  }
+  function order(stop) {
+    send(stop);
+    if (still) {   // no movement: jump to the end of the delivery
+      for (var i = 0; i < 120 && bots.some(function (b) { return b.asked; }); i++) skip(1000);
+      draw();
+    } else if (paused) pause.click();
+  }
+
+  function nearest(e) {
     var r = cv.getBoundingClientRect(), best = 0, d = 1e9;
     links.forEach(function (_, n) { var a = at(n), q = Math.hypot(a.x - e.clientX + r.left, a.y - e.clientY + r.top); if (q < d) { d = q; best = n; } });
-    send(best); if (still) { skip(9000); draw(); }
-  });
-  document.querySelector('.key button').addEventListener('click', function () {
+    return best;
+  }
+  function hover(stop) { if (stop !== over) { over = stop; if (!running) draw(); } }
+  cv.addEventListener('click', function (e) { order(nearest(e)); });
+  cv.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') hover(nearest(e)); });
+  cv.addEventListener('pointerleave', function () { hover(-1); });
+  document.querySelector('.send').addEventListener('click', function () {
     var free = links.map(function (_, n) { return n; }).filter(function (n) { return held[n] === undefined; });
-    send(free[Math.floor(Math.random() * free.length)]); if (still) { skip(9000); draw(); }
+    order(free[Math.floor(Math.random() * free.length)]);
+  });
+  pause.hidden = still;
+  pause.addEventListener('click', function () {
+    paused = !paused; pause.textContent = paused ? 'Play' : 'Pause'; drive();
   });
   var wide = cv.clientWidth;
   addEventListener('resize', function () { if (cv.clientWidth !== wide) { wide = cv.clientWidth; setup(); draw(); } });
@@ -151,9 +181,5 @@
 
   paint(); setup(); draw();
   // Runs only while the map is on screen.
-  if (!still) new IntersectionObserver(function (seen) {
-    var show = seen[seen.length - 1].isIntersecting;
-    if (show && !running) { running = true; requestAnimationFrame(function (n) { last = n; frame(n); }); }
-    running = show;
-  }).observe(cv);
+  new IntersectionObserver(function (list) { seen = list[list.length - 1].isIntersecting; drive(); }).observe(cv);
 })();

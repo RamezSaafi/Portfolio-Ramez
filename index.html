@@ -4,13 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ramez Saafi, full-stack developer</title>
-  <meta name="description" content="Ramez Saafi is a full-stack developer. He builds web and mobile apps, and has connected them to real robots.">
+  <meta name="description" content="Full-stack developer. I build web and mobile apps, and I've connected some of them to real robots.">
   <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ramez Saafi, full-stack developer">
+  <meta property="og:description" content="I build web and mobile apps, and I've connected some of them to real robots.">
+  <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1528" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <noscript><style>.map { display: none; }</style></noscript>
   <script src="theme.js"></script>
   <script src="fleet.js" defer></script>
   <script src="site.js" defer></script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Person", "name": "Ramez Saafi", "jobTitle": "Full-stack developer",
+   "alumniOf": "ISSAT Sousse", "sameAs": ["https://github.com/RamezSaafi", "https://www.linkedin.com/in/ramez-saafi-b21750a1"]}
+  </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,8 +50,9 @@
     <div class="map">
       <canvas role="img" aria-label="A small fleet of robots that deliver packages on a map without crashing into each other"></canvas>
       <div class="key">
-        <button type="button">Send a robot</button>
-        <p>Or choose any stop. The robots share the paths without crashing.</p>
+        <button class="send" type="button">Send a robot</button>
+        <button class="pause" type="button" hidden>Pause</button>
+        <p role="status">Or choose any stop. The robots share the paths without crashing.</p>
       </div>
     </div>
   </div>
@@ -69,18 +80,20 @@
         <p class="stack">Angular, Django, PostgreSQL, MQTT, ROS2</p>
         <p class="links"><a href="twinswheel.html">Read the case study</a></p>
       </div>
-      <svg class="scene" viewBox="0 0 480 360" role="img" aria-label="Drawing of a robot driving between stops on a map">
-        <g fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="10" stroke-linejoin="round">
-          <path d="M60 290V90H240V200H410V60"/><path d="M60 290H240V200M240 90H410M240 290H410V200"/>
-        </g>
-        <path d="M60 290V90H240V200H410V60" fill="none" stroke="#ffc629" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/>
-        <g fill="#1f3fd6" stroke="#fff" stroke-width="6"><circle cx="60" cy="290" r="14"/><circle cx="60" cy="90" r="14"/><circle cx="240" cy="90" r="14"/><circle cx="240" cy="200" r="14"/><circle cx="410" cy="200" r="14"/><circle cx="240" cy="290" r="14"/><circle cx="410" cy="290" r="14"/></g>
-        <circle cx="410" cy="60" r="20" fill="#ffc629" stroke="#fff" stroke-width="6"/>
-        <g class="trip" style="offset-path:path('M60 290V90H240V200H410V60')">
-          <g transform="translate(-34 -34)" stroke="#101a33" stroke-width="4">
-            <rect x="16" y="0" width="26" height="18" rx="2" fill="#d39a5c"/><rect x="4" y="16" width="60" height="34" rx="10" fill="#fff"/>
-            <rect x="28" y="23" width="30" height="19" rx="6" fill="#101a33"/><circle cx="17" cy="54" r="8" fill="#101a33"/><circle cx="51" cy="54" r="8" fill="#101a33"/>
-            <g fill="#ffc629" stroke="none"><circle cx="38" cy="32" r="3.5"/><circle cx="49" cy="32" r="3.5"/></g>
+      <svg class="scene" viewBox="0 0 480 360" role="img" aria-label="Drawing of a web page with a map, and a robot below that moves at the same time as its point on the map">
+        <rect x="60" y="34" width="360" height="184" rx="12" fill="#fff"/>
+        <path d="M60 62V46a12 12 0 0 1 12-12h336a12 12 0 0 1 12 12v16z" fill="#101a33"/>
+        <g fill="#fff"><circle cx="78" cy="48" r="4"/><circle cx="92" cy="48" r="4"/><circle cx="106" cy="48" r="4"/></g>
+        <path d="M100 180V104H240V180H380M240 104H380V180M100 180H240" fill="none" stroke="#d5dbe6" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M100 180V104H240V180H380" fill="none" stroke="#1f3fd6" stroke-width="4" stroke-linejoin="round"/>
+        <g fill="#fff" stroke="#101a33" stroke-width="3"><circle cx="100" cy="180" r="7"/><circle cx="100" cy="104" r="7"/><circle cx="240" cy="104" r="7"/><circle cx="240" cy="180" r="7"/><circle cx="380" cy="104" r="7"/><circle cx="380" cy="180" r="7"/></g>
+        <circle class="trip" r="12" fill="#ffc629" stroke="#101a33" stroke-width="3" style="offset-path:path('M100 180V104H240V180H380')"/>
+        <path d="M40 326H440" stroke="#fff" stroke-opacity=".35" stroke-width="8" stroke-linecap="round"/>
+        <g class="trip" style="offset-path:path('M90 288H390')">
+          <g transform="translate(-34 -26)" stroke="#101a33" stroke-width="4">
+            <rect x="16" y="-14" width="26" height="18" rx="2" fill="#d39a5c"/><rect x="4" y="2" width="60" height="38" rx="11" fill="#fff"/>
+            <rect x="26" y="10" width="32" height="20" rx="6" fill="#101a33"/><circle cx="18" cy="48" r="9" fill="#101a33"/><circle cx="50" cy="48" r="9" fill="#101a33"/>
+            <g fill="#ffc629" stroke="none"><circle cx="36" cy="20" r="3.5"/><circle cx="48" cy="20" r="3.5"/></g>
           </g>
         </g>
       </svg>
@@ -112,15 +125,17 @@
         <p class="stack">NestJS, PostgreSQL, Next.js, Flutter, WebSockets</p>
         <p class="links"><a href="https://github.com/RamezSaafi/CargoPilot-backend">API code</a> <a href="https://github.com/RamezSaafi/CargoPilot-frontend-web">Website code</a></p>
       </div>
-      <svg class="scene" viewBox="0 0 480 360" role="img" aria-label="Drawing of a truck moving on a live map">
-        <g fill="#fff" fill-opacity=".1"><rect x="30" y="30" width="120" height="90" rx="10"/><rect x="200" y="30" width="110" height="60" rx="10"/><rect x="360" y="30" width="90" height="130" rx="10"/><rect x="30" y="190" width="90" height="140" rx="10"/><rect x="190" y="230" width="150" height="100" rx="10"/><rect x="390" y="230" width="60" height="100" rx="10"/></g>
-        <path d="M-20 155H130Q155 155 155 180V180Q155 200 180 200H310Q335 200 335 175V135Q335 115 335 100V-20" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="26" stroke-linejoin="round"/>
-        <path d="M-20 155H130Q155 155 155 180V180Q155 200 180 200H310Q335 200 335 175V-20" fill="none" stroke="#ffc629" stroke-width="4" stroke-dasharray="14 12"/>
-        <g class="trip slowtrip" style="offset-path:path('M-20 155H130Q155 155 155 180V180Q155 200 180 200H310Q335 200 335 175V-20')">
-          <circle class="ping" r="34" fill="#ffc629"/>
-          <g transform="translate(-34 -26)" stroke="#101a33" stroke-width="4"><rect x="0" y="0" width="44" height="38" rx="4" fill="#fff"/><path d="M44 12h14l10 13v13H44z" fill="#ff5a36"/><circle cx="15" cy="42" r="8" fill="#101a33"/><circle cx="53" cy="42" r="8" fill="#101a33"/></g>
-        </g>
-      </svg>
+      <figure class="screens">
+        <img src="img/cargopilot-dashboard.webp" width="1280" height="622" loading="lazy" alt="CargoPilot dashboard, in French: missions of the last 7 days, expenses by type and average mission time">
+        <figcaption>
+          <span class="tabs" hidden>
+            <button type="button" aria-pressed="true" data-file="dashboard" data-alt="CargoPilot dashboard, in French: missions of the last 7 days, expenses by type and average mission time">Dashboard</button>
+            <button type="button" aria-pressed="false" data-file="drivers" data-alt="CargoPilot list of drivers, in French, with buttons to see, edit and delete each one">Drivers</button>
+            <button type="button" aria-pressed="false" data-file="website" data-alt="CargoPilot public website, in French, with a truck on a road at sunset">Public website</button>
+          </span>
+          Real screens, filled with invented data.
+        </figcaption>
+      </figure>
     </article>
 
     <ul class="cards">
@@ -134,7 +149,7 @@
       <li>
         <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 13h50v44H7zM7 26h50M20 6v13M44 6v13"/><path d="M32 32v18M23 41h18" class="cross"/></svg>
         <h3>PsyCare</h3>
-        <p>Patients book medical appointments, and doctors manage them. Made during my internship at Proxym-IT.</p>
+        <p>Patients choose a doctor, book an appointment and follow it in one place. Made during my internship at Proxym-IT.</p>
         <p class="stack">Spring Boot, React Native</p>
         <p class="links"><a href="https://github.com/RamezSaafi/PsyCare-backend">API code</a> <a href="https://github.com/RamezSaafi/PsyCare-frontend">App code</a></p>
       </li>
