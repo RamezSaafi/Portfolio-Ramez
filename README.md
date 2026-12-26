@@ -12,6 +12,7 @@ HTML, CSS and JavaScript, with no framework and no build step.
 |---|---|
 | `index.html` | Home page |
 | `twinswheel.html` | Case study of my internship at TwinswHeel |
+| `rusty-detect.html` | How my tool rusty-detect works |
 | `fleet.js` | The town and the robots: drawing, routes, and one robot at a time per stop |
 | `site.js` | Project screens, the rusty-detect race and the copy button |
 | `theme.js` | Light and dark mode |
