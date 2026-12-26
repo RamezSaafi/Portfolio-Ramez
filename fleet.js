@@ -321,17 +321,24 @@
   cv.addEventListener('click', function (e) { var n = nearest(e); if (n >= 0) order(n); });
   cv.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') hover(nearest(e)); });
   cv.addEventListener('pointerleave', function () { hover(-1); });
-  document.querySelector('.send').addEventListener('click', function () {
+  function anyStop() {
     var free = links.map(function (_, n) { return n; }).filter(function (n) { return held[n] === undefined; });
-    order(free[Math.floor(Math.random() * free.length)]);
-  });
+    return free[Math.floor(Math.random() * free.length)];
+  }
+  document.querySelector('.send').addEventListener('click', function () { order(anyStop()); });
   pause.hidden = still;
   pause.addEventListener('click', function () {
     paused = !paused; pause.textContent = paused ? 'Play' : 'Pause'; drive();
   });
 
   var size = cv.clientWidth + 'x' + cv.clientHeight;
-  addEventListener('resize', function () { var now = cv.clientWidth + 'x' + cv.clientHeight; if (now !== size) { size = now; build(); draw(); } });
+  addEventListener('resize', function () {
+    var now = cv.clientWidth + 'x' + cv.clientHeight; if (now === size) return;
+    var waiting = bots.some(function (b) { return b.asked; });
+    size = now; over = -1; build();
+    if (waiting) send(anyStop());   // the town is new, so the delivery starts again
+    draw();
+  });
   function repaint() { paint(); render(); draw(); }
   new MutationObserver(repaint).observe(document.documentElement, { attributeFilter: ['data-theme'] });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);

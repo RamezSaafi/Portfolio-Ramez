@@ -24,12 +24,19 @@
   document.querySelectorAll('.screens').forEach(function (box) {
     var img = box.querySelector('img'), tabs = box.querySelectorAll('button');
     box.querySelector('.tabs').hidden = false;
+    var shown = tabs[0], wanted = shown;
+    function press(tab) { tabs.forEach(function (t) { t.setAttribute('aria-pressed', t === tab); }); }
+    function load(tab) { var next = new Image(); next.src = 'img/cargopilot-' + tab.dataset.file + '.webp'; return next; }
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
-        tabs.forEach(function (t) { t.setAttribute('aria-pressed', t === tab); });
-        img.src = 'img/cargopilot-' + tab.dataset.file + '.webp'; img.alt = tab.dataset.alt;
+        wanted = tab; press(tab);
+        var next = load(tab);   // the old picture stays until the new one is here
+        next.onload = function () { if (wanted === tab) { shown = tab; img.src = next.src; img.alt = tab.dataset.alt; } };
+        next.onerror = function () { if (wanted === tab) { wanted = shown; press(shown); } };
       });
     });
+    // Fetch the other pictures as soon as someone goes near the buttons
+    ['pointerover', 'focusin'].forEach(function (e) { box.querySelector('.tabs').addEventListener(e, function () { tabs.forEach(load); }, { once: true }); });
   });
 
   // Drawings move three times, and only while they are on screen
