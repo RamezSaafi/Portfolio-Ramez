@@ -6,7 +6,7 @@
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W, H, A, B, S, ox, oy, dpr;            // size of the drawing
   var stops, links, streets, blocks, ground; // the town
-  var bots, held, colour, over = -1;
+  var bots, held, colour, over = -1, pops = [];
 
   /* ---------- Drawing in 3D: x goes down right, y goes down left, z goes up ---------- */
 
@@ -125,7 +125,7 @@
     blocks.sort(function (a, b) { return a.deep - b.deep; });
     render();
 
-    held = {}; bots = [];
+    held = {}; bots = []; pops = [];
     var count = Math.max(3, Math.min(7, Math.round(stops.length / 5)));
     for (var i = 0; i < count; i++) {
       var at0 = Math.floor((i * .618 + .15) % 1 * stops.length);   // spread the robots over the town
@@ -189,7 +189,7 @@
       if (held[b.on] === i) delete held[b.on];
       b.on = b.to; b.to = null; b.t = 0;
       if (b.on === b.goal) {
-        if (b.asked) say('Delivered. Choose another stop.');
+        if (b.asked) { say('Delivered. Choose another stop.'); pops.push({ s: stops[b.on], t: 0 }); }
         b.goal = null; b.path = []; b.rest = 900; b.load = false; b.asked = false;
       }
     }
@@ -260,6 +260,9 @@
       g.drawImage(o.sheet.image, o.sx, o.sy, o.sheet.w, o.sheet.h);
     });
     while (k < order.length) drawBot(order[k++].b);
+    pops.forEach(function (p) {   // a delivery just arrived
+      g.globalAlpha = 1 - p.t; ring(p.s, 14 + p.t * 60, 'transparent', '#ffc629'); g.globalAlpha = 1;
+    });
     bots.forEach(function (b) { if (b.asked) pin(stops[b.goal], 4 + Math.sin(clock / 260) * 3); });
   }
 
@@ -267,6 +270,7 @@
   function frame(now) {
     if (!running) return;
     var dt = Math.min(now - last, 50); last = now; clock += dt;
+    pops = pops.filter(function (p) { p.t += dt / 900; return p.t < 1; });
     bots.forEach(function (b, i) { step(b, i, dt); });
     draw(); requestAnimationFrame(frame);
   }
@@ -281,6 +285,7 @@
     send(stop);
     if (still) {   // no movement: jump to the end of the delivery
       for (var i = 0; i < 120 && bots.some(function (b) { return b.asked; }); i++) skip(1000);
+      pops = [];
       draw();
     } else if (paused) pause.click();
   }

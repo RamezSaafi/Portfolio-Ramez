@@ -21,6 +21,20 @@
     document.querySelectorAll('svg.scene, svg.letter').forEach(function (s) { watch.observe(s); });
   }
 
+  // A robot drives down the road of the experience section while the page scrolls
+  var route = document.querySelector('.route');
+  if (route && !still) {
+    var robot = document.createElement('i'), end = route.lastElementChild;
+    robot.className = 'rover'; robot.setAttribute('aria-hidden', 'true');
+    route.firstElementChild.appendChild(robot);
+    var move = function () {
+      var way = end.offsetTop - route.firstElementChild.offsetTop;
+      var done = (innerHeight * .55 - route.getBoundingClientRect().top) / way;
+      robot.style.transform = 'translateY(' + Math.max(0, Math.min(1, done)) * way + 'px)';
+    };
+    addEventListener('scroll', move, { passive: true }); addEventListener('resize', move); move();
+  }
+
   // Copy the email address
   var copy = document.querySelector('.copy');
   if (navigator.clipboard) {
