@@ -169,6 +169,9 @@ h2 + .project { margin-top: 44px; }
 :root[data-theme="dark"] .tabs [aria-pressed="true"] { background: var(--yellow); color: #101a3c; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tabs button { background: rgb(255 255 255 / .12); } :root:not([data-theme="light"]) .tabs [aria-pressed="true"] { background: var(--yellow); color: #101a3c; } }
 
+.solo { display: block; }
+.solo .screens { padding: 28px 0 0 28px; }
+
 .more { font-size: 1.75rem; margin-top: clamp(48px, 6vw, 80px); }
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 56px; margin-top: 32px; }
 .cards li { display: grid; grid-template-columns: 132px 1fr; column-gap: 28px; align-content: start; }
