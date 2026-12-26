@@ -89,18 +89,25 @@
   function build() {
     dpr = Math.min(devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
-    var wide = W >= 900, left = 0, top = wide ? 96 : 34;
+    var wide = getComputedStyle(cv).position === 'absolute', low = wide && H < 500, left = 0, top = !wide ? 34 : low ? 56 : 96;   // wide: the text is next to the town
     if (wide) left = document.querySelector('.hello').getBoundingClientRect().right - cv.getBoundingClientRect().left + 36;
-    A = wide ? Math.max(74, Math.min(112, W / 14.5)) : Math.max(56, Math.min(84, W / 6.2)); B = A / 2; S = A / 74;
+    A = wide ? Math.max(low ? 60 : 74, Math.min(112, W / 14.5)) : Math.max(56, Math.min(84, W / 6.2)); B = A / 2; S = A / 74;
     ox = left + (W - left) * .5; oy = top + (H - top) * .46;
 
     var all = {}, live = [], n = 30, x, y;
     for (y = -n; y <= n; y++) for (x = -n; x <= n; x++) {
       var q = at(x, y);
       if (q[0] < left - (wide ? 0 : A * 2) || q[0] > W + A * 2 || q[1] < top + 20 || q[1] > H + B * 5) continue;
-      all[x + ',' + y] = { x: x, y: y, live: q[0] > left + 12 && q[0] < W - 26 && q[1] > top + 40 && q[1] < H - (wide ? 84 : 26) };
+      all[x + ',' + y] = { x: x, y: y, live: q[0] > left + 12 && q[0] < W - 26 && q[1] > top + 40 && q[1] < H - (low ? 112 : wide ? 84 : 26) };
     }
     function get(a, b) { return all[a + ',' + b]; }
+    function around(s) { return [[1, 0], [-1, 0], [0, 1], [0, -1]].map(function (d) { return get(s.x + d[0], s.y + d[1]); }).filter(Boolean); }
+
+    // Remove the streets that lead nowhere.
+    for (var ends = true; ends;) {
+      ends = false;
+      Object.keys(all).forEach(function (k) { if (around(all[k]).length < 2) { delete all[k]; ends = true; } });
+    }
 
     // Keep the biggest connected part for the robots.
     Object.keys(all).forEach(function (k) {
@@ -108,13 +115,13 @@
       var line = [all[k]], part = []; all[k].group = true;
       while (line.length) {
         var s = line.shift(); part.push(s);
-        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var m = get(s.x + d[0], s.y + d[1]); if (m && m.live && !m.group) { m.group = true; line.push(m); } });
+        around(s).forEach(function (m) { if (m.live && !m.group) { m.group = true; line.push(m); } });
       }
       if (part.length > live.length) live = part;
     });
     stops = live; live.forEach(function (s, i) { s.id = i; });
     links = live.map(function (s) {
-      return [[1, 0], [-1, 0], [0, 1], [0, -1]].map(function (d) { return get(s.x + d[0], s.y + d[1]); }).filter(function (m) { return m && m.id !== undefined; }).map(function (m) { return m.id; });
+      return around(s).filter(function (m) { return m.id !== undefined; }).map(function (m) { return m.id; });
     });
     streets = []; blocks = [];
     Object.keys(all).forEach(function (k) {
@@ -126,7 +133,7 @@
     render();
 
     held = {}; bots = []; pops = [];
-    var count = Math.max(3, Math.min(7, Math.round(stops.length / 5)));
+    var count = Math.max(3, Math.min(7, Math.round(stops.length / 6)));
     for (var i = 0; i < count; i++) {
       var at0 = Math.floor((i * .618 + .15) % 1 * stops.length);   // spread the robots over the town
       while (held[at0] !== undefined) at0 = (at0 + 1) % stops.length;
