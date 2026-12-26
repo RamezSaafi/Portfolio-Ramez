@@ -80,14 +80,21 @@
   }
 
   // Copy the email address
-  var copy = document.querySelector('.copy');
+  var copy = document.querySelector('.copy'), reset;
   if (navigator.clipboard) {
+    var tell = function (word, sentence) {
+      var heard = document.querySelector('.mail .heard');   // for screen readers
+      copy.textContent = word; heard.textContent = sentence;
+      clearTimeout(reset);
+      reset = setTimeout(function () { copy.textContent = 'Copy'; heard.textContent = ''; }, 2000);
+    };
     copy.hidden = false;
     copy.addEventListener('click', function () {
       navigator.clipboard.writeText('saafiramez@gmail.com').then(function () {
-        var heard = document.querySelector('.mail .heard');   // for screen readers
-        copy.textContent = 'Copied'; heard.textContent = 'Email address copied';
-        setTimeout(function () { copy.textContent = 'Copy'; heard.textContent = ''; }, 2000);
+        tell('Copied', 'Email address copied');
+      }, function () {   // the browser refused: select the address, so it can be copied by hand
+        getSelection().selectAllChildren(document.querySelector('.mail a'));
+        tell('Selected', 'Email address selected');
       });
     });
   }
