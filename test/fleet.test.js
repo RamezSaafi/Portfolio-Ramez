@@ -25,6 +25,7 @@ function startTown(width, height, textNextToTown, random) {
     clientWidth: width, clientHeight: height, style: {},
     getContext: () => pen,
     addEventListener() {},
+    setAttribute() {},
     getBoundingClientRect: () => ({ left: 0, top: 0, right: width * 0.45 })
   };
   const page = {

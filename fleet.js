@@ -282,9 +282,9 @@
     var q = at(s.x, s.y); g.beginPath(); g.ellipse(q[0], q[1], r * S, r * S / 2, 0, 0, 7); g.fillStyle = fill; g.fill();
     if (line) { g.strokeStyle = line; g.lineWidth = 2.5 * S; g.stroke(); }
   }
-  function pin(s, lift) {
+  function pin(s, lift, fill) {
     var q = at(s.x, s.y, 34 + lift), r = 13 * S, end = at(s.x, s.y, lift);
-    g.fillStyle = '#ffc629'; g.beginPath(); g.moveTo(end[0], end[1]); g.lineTo(q[0] - r * .9, q[1] + r * .5); g.arc(q[0], q[1], r, Math.PI * .85, Math.PI * .15); g.closePath(); g.fill();
+    g.fillStyle = fill; g.beginPath(); g.moveTo(end[0], end[1]); g.lineTo(q[0] - r * .9, q[1] + r * .5); g.arc(q[0], q[1], r, Math.PI * .85, Math.PI * .15); g.closePath(); g.fill();
     g.fillStyle = '#101a3c'; g.beginPath(); g.arc(q[0], q[1], r * .42, 0, 7); g.fill();
   }
 
@@ -311,7 +311,8 @@
     pops.forEach(function (p) {   // a delivery just arrived
       g.globalAlpha = 1 - p.t; ring(p.s, 14 + p.t * 60, 'transparent', '#ffc629'); g.globalAlpha = 1;
     });
-    bots.forEach(function (b) { if (b.asked) pin(stops[b.goal], 4 + Math.sin(clock / 260) * 3); });
+    bots.forEach(function (b) { if (b.asked) pin(stops[b.goal], 4 + Math.sin(clock / 260) * 3, '#ffc629'); });
+    if (over >= 0 && document.activeElement === cv) pin(stops[over], 4, '#fff');   // chosen with the keyboard
   }
 
   var last = 0, running = false, seen = false, paused = false;
@@ -349,6 +350,42 @@
   cv.addEventListener('click', function (e) { var n = nearest(e); if (n >= 0) order(n); });
   cv.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') hover(nearest(e)); });
   cv.addEventListener('pointerleave', function () { hover(-1); });
+
+  // Keyboard: left and right go from stop to stop, up and down go to the next row, Enter sends a robot
+  function row(stop) { return stops[stop].x + stops[stop].y; }
+  function column(stop) { return stops[stop].x - stops[stop].y; }
+  function inOrder() {   // from left to right and from top to bottom, like text
+    return stops.map(function (_, stop) { return stop; }).sort(function (a, b) { return row(a) - row(b) || column(a) - column(b); });
+  }
+  function move(key) {
+    var all = inOrder();
+    if (over < 0) return all[0];
+    if (key === 'ArrowRight' || key === 'ArrowLeft') return all[all.indexOf(over) + (key === 'ArrowRight' ? 1 : -1)];
+    var next = row(over) + (key === 'ArrowDown' ? 1 : -1);
+    return all.filter(function (stop) { return row(stop) === next; }).sort(function (a, b) {
+      return Math.abs(column(a) - column(over)) - Math.abs(column(b) - column(over));
+    })[0];
+  }
+  cv.tabIndex = 0;
+  cv.setAttribute('role', 'application');
+  cv.setAttribute('aria-label', 'Town with a fleet of delivery robots. Choose a stop with the arrow keys, then press Enter to send a robot.');
+  cv.addEventListener('mousedown', function (e) { e.preventDefault(); });   // a click doesn't take the arrow keys away from the page
+  var hint = text.textContent;
+  cv.addEventListener('focus', function () { say('Choose a stop with the arrow keys, then press Enter.'); });
+  cv.addEventListener('blur', function () {
+    hover(-1);
+    if (/press Enter/i.test(text.textContent)) say(hint);
+  });
+  cv.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    if (/^Arrow/.test(e.key)) {
+      e.preventDefault();
+      var stop = move(e.key);
+      if (stop === undefined) return;   // the edge of the town
+      hover(stop); say('Stop ' + (inOrder().indexOf(stop) + 1) + ' of ' + stops.length + '. Press Enter to send a robot.');
+    } else if ((e.key === 'Enter' || e.key === ' ') && over >= 0) { e.preventDefault(); order(over); }
+  });
+
   function anyStop() {
     return pick(links.map(function (_, stop) { return stop; }).filter(isFree));
   }
