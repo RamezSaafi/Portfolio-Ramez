@@ -87,6 +87,19 @@
     <div>
       <p class="big">Most lines of code have no secret, so it skips them early.</p>
       <p>Each kind of secret has a short hint, a quick test that every match must pass. <span class="name-of">rusty-detect</span> looks for all the hints at once, and runs the slower rules only on the lines that pass. It also scans many files at the same time.</p>
+      <figure class="scan">
+        <ol>
+        <li><code>server = &quot;https://example.com&quot;</code><span>Skipped</span></li>
+        <li><code>retries = 3</code><span>Skipped</span></li>
+        <li class="secret"><code><mark>password</mark> = "blue-Horse-42-lamp"</code><span>Secret</span></li>
+        <li><code>def deploy(version):</code><span>Skipped</span></li>
+        <li class="checked"><code>    ask_<mark>password</mark>()</code><span>Checked</span></li>
+        <li><code>    print(&quot;Deploying&quot;, version)</code><span>Skipped</span></li>
+        <li><code>    for n in range(retries):</code><span>Skipped</span></li>
+        <li><code>        send(server, version)</code><span>Skipped</span></li>
+        </ol>
+        <figcaption>One hint is the word &ldquo;password&rdquo;. Only two of these eight lines have it, so the tool skips the other six. Then the slower rules check these two, and report one as a possible secret.</figcaption>
+      </figure>
     </div>
   </section>
 
