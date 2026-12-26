@@ -18,7 +18,19 @@
     var watch = new IntersectionObserver(function (list) {
       list.forEach(function (item) { item.target.classList.toggle('play', item.isIntersecting); });
     }, { threshold: .3 });
-    document.querySelectorAll('svg.scene').forEach(function (s) { watch.observe(s); });
+    document.querySelectorAll('svg.scene, svg.letter').forEach(function (s) { watch.observe(s); });
+  }
+
+  // Copy the email address
+  var copy = document.querySelector('.copy');
+  if (navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener('click', function () {
+      navigator.clipboard.writeText('saafiramez@gmail.com').then(function () {
+        copy.textContent = 'Copied';
+        setTimeout(function () { copy.textContent = 'Copy'; }, 2000);
+      });
+    });
   }
 
   // The race: both bars grow at the same speed, so length is time.
@@ -29,7 +41,7 @@
     void race.offsetWidth;
     race.classList.add('run');
   }
-  if (!still) {
+  if (race && !still) {
     again.hidden = false;
     again.addEventListener('click', run);
     new IntersectionObserver(function (seen, watcher) {

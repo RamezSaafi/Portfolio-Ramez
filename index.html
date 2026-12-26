@@ -9,9 +9,11 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ramez Saafi, full-stack developer">
   <meta property="og:description" content="I build web and mobile apps, and I've connected some of them to real robots.">
-  <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e1528" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#2447e6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1233" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=gabarito:700,800|figtree:400,600,700&display=swap">
   <link rel="stylesheet" href="style.css">
   <noscript><style>.map { display: none; }</style></noscript>
   <script src="theme.js"></script>
@@ -22,7 +24,7 @@
    "alumniOf": "ISSAT Sousse", "sameAs": ["https://github.com/RamezSaafi", "https://www.linkedin.com/in/ramez-saafi-b21750a1"]}
   </script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="hero">
@@ -34,11 +36,11 @@
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button class="theme" type="button" hidden>Dark mode</button>
+    <button class="theme" type="button" hidden aria-label="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.7 1.7M17.3 17.3L19 19M5 19l1.7-1.7M17.3 6.7L19 5"/></g></svg></button>
   </header>
 
   <div class="wrap first">
-    <div>
+    <div class="hello">
       <h1>Hi, I'm Ramez.</h1>
       <p class="lead">I'm a full-stack developer. I build web and mobile apps, from the database to the screen, and I've connected some of them to real robots.</p>
       <p class="actions">
@@ -61,18 +63,19 @@
 <main id="main">
   <section id="about" class="wrap about">
     <h2>About me</h2>
-    <div>
-      <p class="big">I've always loved computers and coding, so I became a developer. I like taking a project from the first idea to a working app.</p>
-      <p>I studied computer science engineering at ISSAT Sousse, in Tunisia, and graduated in 2026. In three internships I worked on robots, transport and healthcare, both in a team and on my own.</p>
-      <p>When something slows me down, I build a tool for it. That's how I started rusty-detect and jobbot.</p>
-      <p>I speak Arabic, French and English, and some German.</p>
-    </div>
+    <p class="big">I've always loved computers and coding, so I became a developer. I like taking a project from the first idea to a working app.</p>
+    <dl class="facts">
+      <div><dt>Studies</dt><dd>Computer science engineering at ISSAT Sousse, in Tunisia. I graduated in 2026.</dd></div>
+      <div><dt>Work</dt><dd>Three internships, in robots, transport and healthcare, both in a team and on my own.</dd></div>
+      <div><dt>My own tools</dt><dd>When something slows me down, I build a tool for it. That's how I started rusty-detect and jobbot.</dd></div>
+      <div><dt>Languages</dt><dd>Arabic, French and English, and some German.</dd></div>
+    </dl>
   </section>
 
   <section id="projects" class="wrap">
     <h2>Projects</h2>
 
-    <article class="project">
+    <article class="project robots">
       <div class="text">
         <h3>TwinswHeel</h3>
         <p>TwinswHeel makes robots that carry goods on their own. I was part of the team that builds the web platform to manage them.</p>
@@ -80,26 +83,10 @@
         <p class="stack">Angular, Django, PostgreSQL, MQTT, ROS2</p>
         <p class="links"><a href="twinswheel.html">Read the case study</a></p>
       </div>
-      <svg class="scene" viewBox="0 0 480 360" role="img" aria-label="Drawing of a web page with a map, and a robot below that moves at the same time as its point on the map">
-        <rect x="60" y="34" width="360" height="184" rx="12" fill="#fff"/>
-        <path d="M60 62V46a12 12 0 0 1 12-12h336a12 12 0 0 1 12 12v16z" fill="#101a33"/>
-        <g fill="#fff"><circle cx="78" cy="48" r="4"/><circle cx="92" cy="48" r="4"/><circle cx="106" cy="48" r="4"/></g>
-        <path d="M100 180V104H240V180H380M240 104H380V180M100 180H240" fill="none" stroke="#d5dbe6" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M100 180V104H240V180H380" fill="none" stroke="#1f3fd6" stroke-width="4" stroke-linejoin="round"/>
-        <g fill="#fff" stroke="#101a33" stroke-width="3"><circle cx="100" cy="180" r="7"/><circle cx="100" cy="104" r="7"/><circle cx="240" cy="104" r="7"/><circle cx="240" cy="180" r="7"/><circle cx="380" cy="104" r="7"/><circle cx="380" cy="180" r="7"/></g>
-        <circle class="trip" r="12" fill="#ffc629" stroke="#101a33" stroke-width="3" style="offset-path:path('M100 180V104H240V180H380')"/>
-        <path d="M40 326H440" stroke="#fff" stroke-opacity=".35" stroke-width="8" stroke-linecap="round"/>
-        <g class="trip" style="offset-path:path('M90 288H390')">
-          <g transform="translate(-34 -26)" stroke="#101a33" stroke-width="4">
-            <rect x="16" y="-14" width="26" height="18" rx="2" fill="#d39a5c"/><rect x="4" y="2" width="60" height="38" rx="11" fill="#fff"/>
-            <rect x="26" y="10" width="32" height="20" rx="6" fill="#101a33"/><circle cx="18" cy="48" r="9" fill="#101a33"/><circle cx="50" cy="48" r="9" fill="#101a33"/>
-            <g fill="#ffc629" stroke="none"><circle cx="36" cy="20" r="3.5"/><circle cx="48" cy="20" r="3.5"/></g>
-          </g>
-        </g>
-      </svg>
+      <svg class="scene" viewBox="-190 -290 610 640" role="img" aria-label="Drawing of a screen with a map, and a robot in front that moves at the same time as its point on the map"><path fill="var(--street)" d="M-219.3 6.5L365.5 298.8L305.3 328.9L-279.5 36.5z"/><path fill="var(--line)" d="M-230.5 29.2L-209 40L-212.4 41.7L-233.9 31z"/><path fill="var(--line)" d="M-187.5 50.7L-166 61.5L-169.4 63.2L-190.9 52.5z"/><path fill="var(--line)" d="M-144.5 72.2L-123 83L-126.4 84.7L-147.9 74z"/><path fill="var(--line)" d="M-101.5 93.7L-80 104.5L-83.4 106.2L-104.9 95.5z"/><path fill="var(--line)" d="M-58.5 115.2L-37 126L-40.4 127.7L-61.9 117z"/><path fill="var(--line)" d="M-15.5 136.7L6 147.5L2.6 149.2L-18.9 138.5z"/><path fill="var(--line)" d="M27.5 158.2L49 169L45.6 170.7L24.1 160z"/><path fill="var(--line)" d="M70.5 179.7L92 190.5L88.6 192.2L67.1 181.5z"/><path fill="var(--line)" d="M113.5 201.2L135 212L131.6 213.7L110.1 203z"/><path fill="var(--line)" d="M156.5 222.7L178 233.5L174.6 235.2L153.1 224.5z"/><path fill="var(--line)" d="M199.5 244.2L221 255L217.6 256.7L196.1 246z"/><path fill="var(--line)" d="M242.5 265.7L264 276.5L260.6 278.2L239.1 267.5z"/><path fill="var(--line)" d="M285.5 287.2L307 298L303.6 299.7L282.1 289z"/><path fill="var(--shade)" d="M0 8.6L378.4 197.8L309.6 232.2L-68.8 43z"/><path fill="var(--b2)" d="M103.2 94.6L189.2 137.6L189.2 129.6L103.2 86.6z"/><path fill="var(--b3)" d="M249.4 107.5L189.2 137.6L189.2 129.6L249.4 99.5z"/><path fill="var(--b1)" d="M163.4 56.5L249.4 99.5L189.2 129.6L103.2 86.6z"/><path fill="var(--b2)" d="M161.7 83.2L196.1 100.4L196.1 48.4L161.7 31.2z"/><path fill="var(--b3)" d="M204.7 96.1L196.1 100.4L196.1 48.4L204.7 44.1z"/><path fill="var(--b1)" d="M170.3 26.9L204.7 44.1L196.1 48.4L161.7 31.2z"/><path fill="#101a3c" d="M-12 -40L366.4 149.2L366.4 -82.8L-12 -272z"/><path fill="#0a1130" d="M378.4 143.2L366.4 149.2L366.4 -82.8L378.4 -88.8z"/><path fill="#101a3c" d="M0 -278L378.4 -88.8L366.4 -82.8L-12 -272z"/><g transform="matrix(1 .5 0 1 -12 -272)"><rect x="8" y="8" width="362.4" height="216" rx="6" fill="#fff"/><path d="M8 34V14a6 6 0 0 1 6-6h350.4a6 6 0 0 1 6 6v20z" fill="#e4eaff"/><circle cx="24" cy="21" r="4" fill="#ff6b57"/><circle cx="38" cy="21" r="4" fill="#ffc629"/><circle cx="52" cy="21" r="4" fill="#3fbf8f"/><path d="M22 46h74v166H22z" fill="#f1f4ff"/><path d="M34 62h42M34 80h50M34 98h34" stroke="#b9c5ee" stroke-width="6" stroke-linecap="round"/><rect x="32" y="180" width="54" height="20" rx="6" fill="#2447e6"/><path d="M140 180V84H240V180H340V84M140 180H340M240 84H340" fill="none" stroke="#dbe2f8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M140 180V84H240V180H340" fill="none" stroke="#2447e6" stroke-width="5" stroke-linejoin="round"/><circle cx="140" cy="180" r="7" fill="#fff" stroke="#101a3c" stroke-width="3"/><circle cx="140" cy="84" r="7" fill="#fff" stroke="#101a3c" stroke-width="3"/><circle cx="240" cy="84" r="7" fill="#fff" stroke="#101a3c" stroke-width="3"/><circle cx="240" cy="180" r="7" fill="#fff" stroke="#101a3c" stroke-width="3"/><circle cx="340" cy="84" r="7" fill="#fff" stroke="#101a3c" stroke-width="3"/><circle cx="340" cy="180" r="7" fill="#fff" stroke="#101a3c" stroke-width="3"/><circle class="trip" r="12" fill="#ffc629" stroke="#101a3c" stroke-width="3" style="offset-path:path('M140 180V84H240V180H340')"/></g><g class="trip" style="offset-path:path('M-120.4 86L206.4 249.4')"><path fill="var(--shade)" d="M-8.6 -21.5L53.3 9.5L15.5 28.4L-46.4 -2.6z"/><path fill="#101a3c" d="M-39.6 -3.4L6.9 19.8L6.9 7.8L-39.6 -15.4z"/><path fill="#0a1130" d="M37.8 4.3L6.9 19.8L6.9 7.8L37.8 -7.7z"/><path fill="#101a3c" d="M-8.6 -30.9L37.8 -7.7L6.9 7.8L-39.6 -15.4z"/><path fill="#ffc629" d="M-44.7 -12.3L8.6 14.4L8.6 -21.6L-44.7 -48.3z"/><path fill="#e0a400" d="M44.7 -3.7L8.6 14.4L8.6 -21.6L44.7 -39.7z"/><path fill="#ffd95e" d="M-8.6 -66.4L44.7 -39.7L8.6 -21.6L-44.7 -48.3z"/><path fill="#101a3c" d="M-35.3 -23.6L-14.6 -13.2L-14.6 -18.2L-35.3 -28.6z"/><path fill="#101a3c" d="M-35.3 -14.6L-23.2 -8.6L-23.2 -13.6L-35.3 -19.6z"/><path fill="#101a3c" d="M39.6 -9.1L13.8 3.8L13.8 -17.2L39.6 -30.1z"/><path fill="#fff" d="M34.4 -12.5L30.1 -10.4L30.1 -19.4L34.4 -21.5z"/><path fill="#fff" d="M23.2 -7L18.9 -4.8L18.9 -13.8L23.2 -16z"/><path fill="#cf9557" d="M-24.1 -44L0 -32L0 -56L-24.1 -68z"/><path fill="#b27b41" d="M24.1 -44L0 -32L0 -56L24.1 -68z"/><path fill="#e8b67c" d="M0 -80L24.1 -68L0 -56L-24.1 -68z"/></g></svg>
     </article>
 
-    <article class="project">
+    <article class="project secrets">
       <div class="text">
         <h3>rusty-detect</h3>
         <p>Finds passwords and API keys in code before they reach GitHub.</p>
@@ -107,7 +94,15 @@
         <p class="stack">Rust, Git hooks, GitHub Actions</p>
         <p class="links"><a href="https://github.com/RamezSaafi/rusty-detect">See the code</a></p>
       </div>
-      <div class="scene race">
+      <div class="show">
+      <pre class="terminal" aria-label="A commit stopped by rusty-detect"><b>$ git commit -m "Add deploy script"</b>
+Detect secrets.............<i>Failed</i>
+ERROR: Potential secrets about to be
+committed to git repo!
+
+Secret Type: Secret Keyword
+Location:    deploy.py:1</pre>
+      <div class="race">
         <p class="race-title">Scanning 32,124 files of Kubernetes</p>
         <dl>
           <div><dt>rusty-detect</dt><dd><span class="lane"><span class="bar fast"></span></span><b>0.94 s</b></dd></div>
@@ -116,9 +111,10 @@
         <button class="again" type="button" hidden>Race again</button>
         <p class="small">Measured on my PC. The race plays 10 times faster than real life.</p>
       </div>
+      </div>
     </article>
 
-    <article class="project">
+    <article class="project trucks">
       <div class="text">
         <h3>CargoPilot</h3>
         <p>A platform for transport companies. I built the API, the admin website and the driver's mobile app on my own, with live GPS tracking.</p>
@@ -138,6 +134,7 @@
       </figure>
     </article>
 
+    <h3 class="more">Smaller projects</h3>
     <ul class="cards">
       <li>
         <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 10h36v24H20l-9 9v-9H6z"/><path d="M28 40h30v15h-5v7l-8-7H28z" class="fill"/></svg>
@@ -170,33 +167,41 @@
     </ul>
   </section>
 
-  <section id="skills" class="skills">
-    <h2 class="wrap">Skills</h2>
-    <dl class="wrap groups">
-      <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, Java, Rust, PHP, C/C++</dd></div>
-      <div><dt>Web and mobile</dt><dd>Angular, React, Next.js, React Native, Flutter, Tailwind CSS</dd></div>
-      <div><dt>Back end</dt><dd>Django, NestJS, Node.js, Spring Boot, Symfony, Prisma</dd></div>
-      <div><dt>Data and tools</dt><dd>PostgreSQL, MongoDB, Redis, Docker, Git, MQTT, ROS2</dd></div>
+  <section id="skills" class="wrap">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <div><dt>Languages</dt><dd><ul><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>Java</li><li>Rust</li><li>PHP</li><li>C/C++</li></ul></dd></div>
+      <div><dt>Web and mobile</dt><dd><ul><li>Angular</li><li>React</li><li>Next.js</li><li>React Native</li><li>Flutter</li><li>Tailwind CSS</li></ul></dd></div>
+      <div><dt>Back end</dt><dd><ul><li>Django</li><li>NestJS</li><li>Node.js</li><li>Spring Boot</li><li>Symfony</li><li>Prisma</li></ul></dd></div>
+      <div><dt>Data and tools</dt><dd><ul><li>PostgreSQL</li><li>MongoDB</li><li>Redis</li><li>Docker</li><li>Git</li><li>MQTT</li><li>ROS2</li></ul></dd></div>
     </dl>
   </section>
 
-  <section id="experience" class="wrap">
+  <section id="experience" class="wrap about">
     <h2>Experience and studies</h2>
-    <ol class="rows">
-      <li><span class="when">Mar to Sep 2026</span><div><h3>Full-stack developer intern, TwinswHeel</h3><p>Cahors, France. Web platform for logistics robots.</p></div></li>
-      <li><span class="when">Jul to Aug 2025</span><div><h3>Full-stack developer intern, CargoPilot</h3><p>Remote. Transport platform, built solo.</p></div></li>
-      <li><span class="when">Jul to Aug 2024</span><div><h3>Full-stack mobile developer intern, Proxym-IT</h3><p>PsyCare, an app for medical appointments.</p></div></li>
-      <li><span class="when">2021 to 2026</span><div><h3>Engineering degree in computer science, ISSAT Sousse</h3><p>Two preparatory years, then three years of engineering.</p></div></li>
+    <ol class="route">
+      <li><span class="when">Mar to Sep 2026</span><h3>Full-stack developer intern, TwinswHeel</h3><p>Cahors, France. Web platform for logistics robots.</p></li>
+      <li><span class="when">Jul to Aug 2025</span><h3>Full-stack developer intern, CargoPilot</h3><p>Remote. Transport platform, built solo.</p></li>
+      <li><span class="when">Jul to Aug 2024</span><h3>Full-stack mobile developer intern, Proxym-IT</h3><p>PsyCare, an app for medical appointments.</p></li>
+      <li><span class="when">2021 to 2026</span><h3>Engineering degree in computer science, ISSAT Sousse</h3><p>Two preparatory years, then three years of engineering.</p></li>
     </ol>
   </section>
 </main>
 
 <footer id="contact" class="contact">
   <div class="wrap">
-    <h2>Get in touch</h2>
-    <p><a class="mail" href="mailto:saafiramez@gmail.com">saafiramez@gmail.com</a></p>
-    <p class="links"><a href="https://github.com/RamezSaafi">GitHub</a> <a href="https://www.linkedin.com/in/ramez-saafi-b21750a1">LinkedIn</a></p>
+    <div class="write">
+      <h2>Write to me</h2>
+      <p>You can write in English, French or Arabic.</p>
+      <p class="mail"><a href="mailto:saafiramez@gmail.com">saafiramez@gmail.com</a><button class="copy" type="button" hidden>Copy</button></p>
+      <ul class="find">
+        <li><a href="https://github.com/RamezSaafi">GitHub <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/ramez-saafi-b21750a1">LinkedIn <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      </ul>
+    </div>
+    <svg class="letter" viewBox="-330 -165 760 600" role="img" aria-label="Drawing of a robot that brings a letter to a mailbox in front of a house"><path fill="var(--street)" d="M-331.2 45.6L652.8 537.6L571.2 578.4L-412.8 86.4z"/><path fill="var(--line)" d="M-345.6 76.8L-320.6 89.3L-325.4 91.7L-350.4 79.2z"/><path fill="var(--line)" d="M-297.6 100.8L-272.6 113.3L-277.4 115.7L-302.4 103.2z"/><path fill="var(--line)" d="M-249.6 124.8L-224.6 137.3L-229.4 139.7L-254.4 127.2z"/><path fill="var(--line)" d="M-201.6 148.8L-176.6 161.3L-181.4 163.7L-206.4 151.2z"/><path fill="var(--line)" d="M-153.6 172.8L-128.6 185.3L-133.4 187.7L-158.4 175.2z"/><path fill="var(--line)" d="M-105.6 196.8L-80.6 209.3L-85.4 211.7L-110.4 199.2z"/><path fill="var(--line)" d="M-57.6 220.8L-32.6 233.3L-37.4 235.7L-62.4 223.2z"/><path fill="var(--line)" d="M-9.6 244.8L15.4 257.3L10.6 259.7L-14.4 247.2z"/><path fill="var(--line)" d="M38.4 268.8L63.4 281.3L58.6 283.7L33.6 271.2z"/><path fill="var(--line)" d="M86.4 292.8L111.4 305.3L106.6 307.7L81.6 295.2z"/><path fill="var(--line)" d="M134.4 316.8L159.4 329.3L154.6 331.7L129.6 319.2z"/><path fill="var(--line)" d="M182.4 340.8L207.4 353.3L202.6 355.7L177.6 343.2z"/><path fill="var(--line)" d="M230.4 364.8L255.4 377.3L250.6 379.7L225.6 367.2z"/><path fill="var(--line)" d="M278.4 388.8L303.4 401.3L298.6 403.7L273.6 391.2z"/><path fill="var(--line)" d="M326.4 412.8L351.4 425.3L346.6 427.7L321.6 415.2z"/><path fill="var(--line)" d="M374.4 436.8L399.4 449.3L394.6 451.7L369.6 439.2z"/><path fill="var(--line)" d="M422.4 460.8L447.4 473.3L442.6 475.7L417.6 463.2z"/><path fill="var(--line)" d="M470.4 484.8L495.4 497.3L490.6 499.7L465.6 487.2z"/><path fill="var(--line)" d="M518.4 508.8L543.4 521.3L538.6 523.7L513.6 511.2z"/><path fill="var(--line)" d="M566.4 532.8L591.4 545.3L586.6 547.7L561.6 535.2z"/><path fill="var(--kerb)" d="M-240 81.6L240 321.6L240 313.6L-240 73.6z"/><path fill="var(--kerb)" d="M508.8 187.2L240 321.6L240 313.6L508.8 179.2z"/><path fill="var(--lawn)" d="M28.8 -60.8L508.8 179.2L240 313.6L-240 73.6z"/><g transform="translate(0 -8)"><path fill="var(--shade)" d="M374.4 158.4L451.2 196.8L307.2 268.8L230.4 230.4z"/><rect x="35.4" y="-22" width="6" height="22" fill="var(--trunk)"/><circle cx="38.4" cy="-42" r="26" fill="var(--leaf-dark)"/><circle cx="32.7" cy="-47.2" r="19.2" fill="var(--leaf)"/><path fill="var(--a2)" d="M28.8 129.6L230.4 230.4L230.4 80.4L28.8 -20.4z"/><path fill="var(--a3)" d="M374.4 158.4L230.4 230.4L230.4 80.4L374.4 8.4z"/><path fill="var(--a1)" d="M172.8 -92.4L374.4 8.4L230.4 80.4L28.8 -20.4z"/><path fill="var(--glass)" d="M49.9 48.2L74.9 60.6L74.9 26.6L49.9 14.2z"/><path fill="var(--lit2)" d="M97.9 72.2L122.9 84.6L122.9 50.6L97.9 38.2z"/><path fill="var(--glass)" d="M145.9 96.2L170.9 108.6L170.9 74.6L145.9 62.2z"/><path fill="var(--glass)" d="M190.1 118.2L215 130.7L215 96.7L190.1 84.2z"/><path fill="var(--glass)" d="M355.2 76L334.1 86.6L334.1 52.6L355.2 42z"/><path fill="var(--glass)" d="M307.2 100L286.1 110.6L286.1 76.6L307.2 66z"/><path fill="var(--glass)" d="M264 121.6L242.9 132.2L242.9 98.2L264 87.6z"/><path fill="var(--blue)" d="M105.6 168L153.6 192L153.6 126L105.6 102z"/><path fill="#fff" d="M142.1 158.2L145.9 160.2L145.9 154.2L142.1 152.2z"/><path fill="var(--glass)" d="M49.9 114.2L78.7 128.6L78.7 92.6L49.9 78.2z"/><path fill="var(--glass)" d="M178.6 178.5L207.4 192.9L207.4 156.9L178.6 142.5z"/><path fill="var(--glass)" d="M355.2 142L334.1 152.6L334.1 116.6L355.2 106z"/><path fill="var(--glass)" d="M307.2 166L286.1 176.6L286.1 140.6L307.2 130z"/><path fill="var(--glass)" d="M264 187.6L242.9 198.2L242.9 162.2L264 151.6z"/><path fill="var(--b2)" d="M168 -22.8L235.2 10.8L235.2 -11.2L168 -44.8z"/><path fill="var(--b3)" d="M283.2 -13.2L235.2 10.8L235.2 -11.2L283.2 -35.2z"/><path fill="var(--b1)" d="M216 -68.8L283.2 -35.2L235.2 -11.2L168 -44.8z"/><path fill="var(--street)" d="M103.7 169L151.7 193L67.2 235.2L19.2 211.2z"/><rect x="246.6" y="251.6" width="6" height="22" fill="var(--trunk)"/><circle cx="249.6" cy="233.6" r="24" fill="var(--leaf-dark)"/><circle cx="244.3" cy="228.8" r="17.8" fill="var(--leaf)"/><rect x="-75" y="47.6" width="6" height="22" fill="var(--trunk)"/><circle cx="-72" cy="33.6" r="20" fill="var(--leaf-dark)"/><circle cx="-76.4" cy="29.6" r="14.8" fill="var(--leaf)"/><path fill="var(--shade)" d="M-32.6 139.2L-1.9 154.6L-19.2 163.2L-49.9 147.8z"/><path fill="#101a3c" d="M-49.9 142.1L-42.2 145.9L-42.2 99.9L-49.9 96.1z"/><path fill="#0a1130" d="M-34.6 142.1L-42.2 145.9L-42.2 99.9L-34.6 96.1z"/><path fill="#101a3c" d="M-42.2 92.2L-34.6 96.1L-42.2 99.9L-49.9 96.1z"/><path fill="#ffc629" d="M-82.6 91.3L-34.6 115.3L-34.6 73.3L-82.6 49.3z"/><path fill="#e0a400" d="M-3.8 99.9L-34.6 115.3L-34.6 73.3L-3.8 57.9z"/><path fill="#ffd95e" d="M-51.8 33.9L-3.8 57.9L-34.6 73.3L-82.6 49.3z"/><path fill="#101a3c" d="M-73 72.1L-44.2 86.5L-44.2 81.5L-73 67.1z"/><path fill="#ff6b57" d="M-15.4 71.7L-19.2 73.6L-19.2 45.6L-15.4 43.7z"/></g><path fill="var(--kerb)" d="M-249.6 374.4L96 547.2L96 539.2L-249.6 366.4z"/><path fill="var(--kerb)" d="M292.8 448.8L96 547.2L96 539.2L292.8 440.8z"/><path fill="var(--lawn)" d="M-52.8 268L292.8 440.8L96 539.2L-249.6 366.4z"/><g transform="translate(0 -8)"><rect x="-51" y="299.6" width="6" height="22" fill="var(--trunk)"/><circle cx="-48" cy="283.6" r="22" fill="var(--leaf-dark)"/><circle cx="-52.8" cy="279.2" r="16.3" fill="var(--leaf)"/><rect x="54.6" y="342.8" width="6" height="22" fill="var(--trunk)"/><circle cx="57.6" cy="330.8" r="18" fill="var(--leaf-dark)"/><circle cx="53.6" cy="327.2" r="13.3" fill="var(--leaf)"/><path fill="#cf9557" d="M-91.2 381.6L-43.2 405.6L-43.2 361.6L-91.2 337.6z"/><path fill="#b27b41" d="M0 384L-43.2 405.6L-43.2 361.6L0 340z"/><path fill="#e8b67c" d="M-48 316L0 340L-43.2 361.6L-91.2 337.6z"/><path fill="#cf9557" d="M-38.4 412.8L-4.8 429.6L-4.8 399.6L-38.4 382.8z"/><path fill="#b27b41" d="M28.8 412.8L-4.8 429.6L-4.8 399.6L28.8 382.8z"/><path fill="#e8b67c" d="M-4.8 366L28.8 382.8L-4.8 399.6L-38.4 382.8z"/><rect x="83.4" y="434" width="6" height="22" fill="var(--trunk)"/><circle cx="86.4" cy="416" r="24" fill="var(--leaf-dark)"/><circle cx="81.1" cy="411.2" r="17.8" fill="var(--leaf)"/></g><g class="arrive" style="offset-path:path('M-333.1 85L-179.5 161.8')"><path fill="var(--shade)" d="M-9.6 -24L59.5 10.6L17.3 31.7L-51.8 -2.9z"/><path fill="#101a3c" d="M-44.2 -3.8L7.7 22.1L7.7 10.1L-44.2 -15.8z"/><path fill="#0a1130" d="M42.2 4.8L7.7 22.1L7.7 10.1L42.2 -7.2z"/><path fill="#101a3c" d="M-9.6 -33.1L42.2 -7.2L7.7 10.1L-44.2 -15.8z"/><path fill="#ffc629" d="M-49.9 -12.8L9.6 17L9.6 -19L-49.9 -48.8z"/><path fill="#e0a400" d="M49.9 -3.2L9.6 17L9.6 -19L49.9 -39.2z"/><path fill="#ffd95e" d="M-9.6 -69L49.9 -39.2L9.6 -19L-49.9 -48.8z"/><path fill="#101a3c" d="M-39.4 -23.5L-16.3 -12L-16.3 -17L-39.4 -28.5z"/><path fill="#101a3c" d="M-39.4 -14.5L-25.9 -7.8L-25.9 -12.8L-39.4 -19.5z"/><path fill="#101a3c" d="M44.2 -8.3L15.4 6.1L15.4 -14.9L44.2 -29.3z"/><path fill="#fff" d="M38.4 -11.4L33.6 -9L33.6 -18L38.4 -20.4z"/><path fill="#fff" d="M25.9 -5.2L21.1 -2.8L21.1 -11.8L25.9 -14.2z"/><path fill="#dfe5fb" d="M-22.1 -52.2L16.3 -33L16.3 -73L-22.1 -92.2z"/><path fill="#b9c5ee" d="M22.1 -35.8L16.3 -33L16.3 -73L22.1 -75.8z"/><path fill="#fff" d="M-16.3 -95L22.1 -75.8L16.3 -73L-22.1 -92.2z"/><path transform="matrix(1 .5 0 1 -22.1 -92.2)" d="M0 1L19.2 22L38.4 1" fill="none" stroke="#2447e6" stroke-width="3" stroke-linejoin="round"/></g></svg>
   </div>
+  <div class="wrap end"><span>Ramez Saafi, 2026</span><a href="#top">Back to top</a></div>
 </footer>
 </body>
 </html>

@@ -1,44 +1,157 @@
-// A small fleet on a grid. Each robot holds the stop it is on and the one it drives to, so two robots can never meet.
+// A small fleet of robots in a town.
+// Each robot holds the stop it is on and the one it drives to, so two robots can never meet.
 (function () {
-  var cv = document.querySelector('canvas'), g = cv.getContext('2d');
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cols, rows, gap, ox, oy, W, H, links, bots, held, colour, over = -1;
+  var cv = document.querySelector('.map canvas'), g = cv.getContext('2d');
   var text = document.querySelector('.key p'), pause = document.querySelector('.pause');
-  var CUT = [[1, 0, 2, 0], [3, 1, 3, 2], [0, 3, 1, 3], [4, 3, 4, 4], [2, 2, 2, 3], [5, 1, 6, 1]]; // missing streets
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W, H, A, B, S, ox, oy, dpr;            // size of the drawing
+  var stops, links, streets, blocks, ground; // the town
+  var bots, held, colour, over = -1;
 
-  // The map uses the colours of the page, so it follows light and dark mode.
-  function paint() {
+  /* ---------- Drawing in 3D: x goes down right, y goes down left, z goes up ---------- */
+
+  function at(x, y, z) { return [ox + (x - y) * A, oy + (x + y) * B - (z || 0) * S]; }
+  function shape(c, fill, points) {
+    c.fillStyle = fill; c.beginPath();
+    points.forEach(function (q, i) { c[i ? 'lineTo' : 'moveTo'](q[0], q[1]); });
+    c.closePath(); c.fill();
+  }
+  function flat(c, fill, x0, y0, x1, y1, z) { shape(c, fill, [at(x0, y0, z), at(x1, y0, z), at(x1, y1, z), at(x0, y1, z)]); }
+  function sideL(c, fill, y, x0, x1, z0, z1) { shape(c, fill, [at(x0, y, z0), at(x1, y, z0), at(x1, y, z1), at(x0, y, z1)]); }
+  function sideR(c, fill, x, y0, y1, z0, z1) { shape(c, fill, [at(x, y0, z0), at(x, y1, z0), at(x, y1, z1), at(x, y0, z1)]); }
+  function box(c, x0, y0, x1, y1, z0, z1, k) {
+    sideL(c, k[1], y1, x0, x1, z0, z1); sideR(c, k[2], x1, y0, y1, z0, z1); flat(c, k[0], x0, y0, x1, y1, z1);
+  }
+  function windows(c, x0, y0, x1, y1, z1, seed) {
+    var rows = Math.floor((z1 - 8) / 13), n = 0;
+    function glass() { n++; return colour.lit && (seed * 7 + n * 13) % 5 < 2 ? colour.lit : colour.glass; }
+    for (var r = 0; r < rows; r++) {
+      var z = 9 + r * 13, u;
+      for (u = x0 + .05; u < x1 - .07; u += .11) sideL(c, glass(), y1, u, u + .055, z, z + 7);
+      for (u = y0 + .05; u < y1 - .07; u += .11) sideR(c, glass(), x1, u, u + .055, z, z + 7);
+    }
+  }
+  function tree(c, x, y, r) {
+    var q = at(x, y, 0);
+    c.fillStyle = colour.trunk; c.fillRect(q[0] - 1.5 * S, q[1] - 9 * S, 3 * S, 9 * S);
+    c.fillStyle = colour.leafDark; c.beginPath(); c.arc(q[0], q[1] - (8 + r) * S, r * S, 0, 7); c.fill();
+    c.fillStyle = colour.leaf; c.beginPath(); c.arc(q[0] - r * .22 * S, q[1] - (8 + r * 1.2) * S, r * .74 * S, 0, 7); c.fill();
+  }
+
+  function rand(i, j, k) { var n = Math.sin(i * 127.1 + j * 311.7 + k * 74.7) * 43758.5453; return n - Math.floor(n); }
+
+  // What stands on a block. Returns boxes for the shadows too.
+  function plan(i, j) {
+    var a = rand(i, j, 1), h = 21 + Math.floor(rand(i, j, 2) * 1.7) * 13;
+    if (a < .3) return { trees: [[.34, .62, 9], [.7, .46, 11], [.64, .74, 8]], boxes: [] };
+    if (a < .4) return { trees: [[.72, .4, 9]], boxes: [[.36, .5, .54, .68, 12, 'parcel'], [.57, .6, .69, .72, 8, 'parcel']] };
+    if (a < .6) return { trees: [], boxes: [[.33, .33, .8, .8, 15, 'hall']] };
+    if (a < .8) return { trees: [[.7, .7, 8]], boxes: [[.33, .33, .8, .56, h, 'house'], [.33, .56, .56, .8, 21, 'house']] };
+    return { trees: [], boxes: [[.35, .35, .79, .79, h, 'house']] };
+  }
+  function drawBlock(c, i, j) {
+    var what = plan(i, j), seed = Math.floor(rand(i, j, 3) * 99);
+    var k = rand(i, j, 4) < .5 ? colour.wallA : colour.wallB;
+    what.trees.filter(function (t) { return t[1] < .5; }).forEach(function (t) { tree(c, i + t[0], j + t[1], t[2]); });
+    what.boxes.forEach(function (b) {
+      var x0 = i + b[0], y0 = j + b[1], x1 = i + b[2], y1 = j + b[3], z = b[4];
+      if (b[5] === 'parcel') { box(c, x0, y0, x1, y1, 0, z, colour.parcel); return; }
+      box(c, x0, y0, x1, y1, 0, z, k);
+      if (b[5] === 'hall') {
+        sideL(c, colour.glass, y1, x0 + .06, x0 + .2, 0, 10); sideL(c, colour.glass, y1, x0 + .26, x0 + .4, 0, 10);
+        for (var n = 0; n < 3; n++) box(c, x0 + .06 + n * .14, y0 + .08, x0 + .13 + n * .14, y1 - .08, z, z + 3, k);
+      } else {
+        windows(c, x0, y0, x1, y1, z, seed);
+        if (x1 - x0 > .4) box(c, x0 + .08, y0 + .06, x0 + .19, y0 + .15, z, z + 5, k);
+      }
+    });
+    what.trees.filter(function (t) { return t[1] >= .5; }).forEach(function (t) { tree(c, i + t[0], j + t[1], t[2]); });
+  }
+
+  /* ---------- The town ---------- */
+
+  function paint() {   // colours come from the page, so they follow light and dark mode
     var css = getComputedStyle(document.documentElement);
-    colour = {};
-    ['road', 'bg', 'ink', 'link', 'wheel'].forEach(function (k) { colour[k] = css.getPropertyValue('--' + k).trim(); });
+    function v(k) { return css.getPropertyValue('--' + k).trim(); }
+    colour = {
+      street: v('street'), line: v('line'), lawn: v('lawn'), kerb: v('kerb'), shade: v('shade'), glass: v('glass'), lit: v('lit') === 'none' ? '' : v('lit'),
+      leaf: v('leaf'), leafDark: v('leaf-dark'), trunk: v('trunk'), stop: v('stop'),
+      wallA: [v('a1'), v('a2'), v('a3')], wallB: [v('b1'), v('b2'), v('b3')],
+      parcel: ['#e8b67c', '#cf9557', '#b27b41'], yellow: ['#ffd95e', '#ffc629', '#e0a400']
+    };
   }
 
-  function id(x, y) { return y * cols + x; }
-  function at(n) { return { x: ox + (n % cols) * gap, y: oy + Math.floor(n / cols) * gap }; }
+  function sheet(w, h) {
+    var c = document.createElement('canvas'); c.width = Math.ceil(w * dpr); c.height = Math.ceil(h * dpr);
+    var k = c.getContext('2d'); k.scale(dpr, dpr); return { image: c, c: k, w: Math.ceil(w * dpr) / dpr, h: Math.ceil(h * dpr) / dpr };
+  }
 
-  function setup() {
-    var dpr = devicePixelRatio || 1;
-    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    gap = Math.max(64, Math.min(104, W / 6.4));
-    cols = Math.max(4, Math.floor((W - 56) / gap) + 1); rows = Math.max(3, Math.floor((H - 56) / gap) + 1);
-    ox = (W - (cols - 1) * gap) / 2; oy = (H - (rows - 1) * gap) / 2;
-    links = [];
-    for (var n = 0; n < cols * rows; n++) links.push([]);
-    var cut = {};
-    CUT.forEach(function (c) { cut[id(c[0], c[1]) + '-' + id(c[2], c[3])] = c[0] < cols && c[2] < cols && c[1] < rows && c[3] < rows; });
-    function join(a, b) { if (!cut[a + '-' + b]) { links[a].push(b); links[b].push(a); } }
-    for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
-      if (x + 1 < cols) join(id(x, y), id(x + 1, y));
-      if (y + 1 < rows) join(id(x, y), id(x, y + 1));
+  function build() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
+    var wide = W >= 900, left = 0, top = wide ? 96 : 34;
+    if (wide) left = document.querySelector('.hello').getBoundingClientRect().right - cv.getBoundingClientRect().left + 36;
+    A = wide ? Math.max(74, Math.min(112, W / 14.5)) : Math.max(56, Math.min(84, W / 6.2)); B = A / 2; S = A / 74;
+    ox = left + (W - left) * .5; oy = top + (H - top) * .46;
+
+    var all = {}, live = [], n = 30, x, y;
+    for (y = -n; y <= n; y++) for (x = -n; x <= n; x++) {
+      var q = at(x, y);
+      if (q[0] < left - (wide ? 0 : A * 2) || q[0] > W + A * 2 || q[1] < top + 20 || q[1] > H + B * 5) continue;
+      all[x + ',' + y] = { x: x, y: y, live: q[0] > left + 12 && q[0] < W - 26 && q[1] > top + 40 && q[1] < H - (wide ? 84 : 26) };
     }
+    function get(a, b) { return all[a + ',' + b]; }
+
+    // Keep the biggest connected part for the robots.
+    Object.keys(all).forEach(function (k) {
+      if (!all[k].live || all[k].group) return;
+      var line = [all[k]], part = []; all[k].group = true;
+      while (line.length) {
+        var s = line.shift(); part.push(s);
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var m = get(s.x + d[0], s.y + d[1]); if (m && m.live && !m.group) { m.group = true; line.push(m); } });
+      }
+      if (part.length > live.length) live = part;
+    });
+    stops = live; live.forEach(function (s, i) { s.id = i; });
+    links = live.map(function (s) {
+      return [[1, 0], [-1, 0], [0, 1], [0, -1]].map(function (d) { return get(s.x + d[0], s.y + d[1]); }).filter(function (m) { return m && m.id !== undefined; }).map(function (m) { return m.id; });
+    });
+    streets = []; blocks = [];
+    Object.keys(all).forEach(function (k) {
+      var s = all[k], r = get(s.x + 1, s.y), d = get(s.x, s.y + 1);
+      if (r) streets.push([s.x, s.y, 1, 0]); if (d) streets.push([s.x, s.y, 0, 1]);
+      if (r && d && get(s.x + 1, s.y + 1)) blocks.push({ x: s.x, y: s.y, deep: s.x + s.y + 1 });
+    });
+    blocks.sort(function (a, b) { return a.deep - b.deep; });
+    render();
+
     held = {}; bots = [];
-    var count = Math.max(3, Math.min(6, Math.round(cols * rows / 6)));
+    var count = Math.max(3, Math.min(7, Math.round(stops.length / 5)));
     for (var i = 0; i < count; i++) {
-      var s = Math.floor((i * .618 + .15) % 1 * cols * rows);   // spread the robots over the map
-      while (held[s] !== undefined) s = (s + 1) % (cols * rows);
-      bots.push({ on: s, to: null, t: 0, goal: null, path: [], rest: i * 500, load: false, asked: false }); held[s] = i;
+      var at0 = Math.floor((i * .618 + .15) % 1 * stops.length);   // spread the robots over the town
+      while (held[at0] !== undefined) at0 = (at0 + 1) % stops.length;
+      bots.push({ on: at0, to: null, t: 0, goal: null, path: [], rest: i * 500, load: false, asked: false, dir: i % 2 ? 'x' : 'y' }); held[at0] = i;
     }
   }
+
+  function render() {   // everything that does not move is drawn once
+    ground = sheet(W, H); var c = ground.c, w = .18;
+    streets.forEach(function (s) { flat(c, colour.street, s[0] - w, s[1] - w, s[0] + s[2] + w, s[1] + s[3] + w, 0); });
+    c.strokeStyle = colour.line; c.lineWidth = 1.5 * S; c.setLineDash([5 * S, 6 * S]);
+    streets.forEach(function (s) { var a = at(s[0] + s[2] * .2, s[1] + s[3] * .2), b = at(s[0] + s[2] * .8, s[1] + s[3] * .8); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); });
+    blocks.forEach(function (b) {
+      box(c, b.x + w + .02, b.y + w + .02, b.x + 1 - w - .02, b.y + 1 - w - .02, 0, 3, [colour.lawn, colour.kerb, colour.kerb]);
+      plan(b.x, b.y).boxes.forEach(function (k) { var d = k[4] / 160; flat(c, colour.shade, b.x + k[2], b.y + k[1], b.x + k[2] + d, b.y + k[3], 3); });
+    });
+    var keep = [ox, oy], up = 84 * S;
+    blocks.forEach(function (b) {
+      var q = at(b.x, b.y); b.sx = q[0] - A; b.sy = q[1] - up;
+      b.sheet = sheet(A * 2, B * 2 + up + 4);
+      ox = A - (b.x - b.y) * A; oy = up - (b.x + b.y) * B - 3 * S; drawBlock(b.sheet.c, b.x, b.y); ox = keep[0]; oy = keep[1];
+    });
+  }
+
+  /* ---------- The fleet ---------- */
 
   // Shortest path that avoids stops held by other robots.
   function route(from, goal, me, ignore) {
@@ -71,7 +184,7 @@
 
   function step(b, i, dt) {
     if (b.to !== null) {
-      b.t += dt / 620;
+      b.t += dt / 760;
       if (b.t < 1) return;
       if (held[b.on] === i) delete held[b.on];
       b.on = b.to; b.to = null; b.t = 0;
@@ -94,60 +207,76 @@
       next = free[Math.floor(Math.random() * free.length)];
     }
     held[next] = i; b.to = next;
+    b.dir = stops[next].x !== stops[b.on].x ? (stops[next].x > stops[b.on].x ? 'x' : '-x') : (stops[next].y > stops[b.on].y ? 'y' : '-y');
   }
 
-  function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
   function where(b) {
-    var a = at(b.on); if (b.to === null) return a;
-    var z = at(b.to), k = ease(Math.min(b.t, 1)); return { x: a.x + (z.x - a.x) * k, y: a.y + (z.y - a.y) * k };
+    var a = stops[b.on]; if (b.to === null) return a;
+    var z = stops[b.to], k = b.t; return { x: a.x + (z.x - a.x) * k, y: a.y + (z.y - a.y) * k };
   }
-  function box(x, y, w, h, r) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); }
 
+  function drawBot(b) {
+    var p = where(b), along = b.dir.slice(-1) === 'x', l = .21, w = .14;
+    var x0 = p.x - (along ? l : w), x1 = p.x + (along ? l : w), y0 = p.y - (along ? w : l), y1 = p.y + (along ? w : l);
+    var k = colour.yellow, dark = '#101a3c';
+    flat(g, colour.shade, x0 + .06, y0, x1 + .1, y1, 0);
+    box(g, x0 + .03, y0 + .03, x1 - .01, y1 - .01, 0, 8, [dark, dark, '#0a1130']);
+    box(g, x0, y0, x1, y1, 5, 24, k);
+    if (b.dir === 'x') face(sideR, x1, y0, y1); if (b.dir === 'y') face(sideL, y1, x0, x1);
+    if (b.load) box(g, p.x - .09, p.y - .09, p.x + .09, p.y + .09, 24, 37, colour.parcel);
+    function face(side, edge, a, z) {
+      side(g, dark, edge, a + .03, z - .03, 10, 20);
+      side(g, '#fff', edge, a + .075, a + .11, 13, 17); side(g, '#fff', edge, z - .11, z - .075, 13, 17);
+    }
+  }
+
+  function ring(s, r, fill, line) {
+    var q = at(s.x, s.y); g.beginPath(); g.ellipse(q[0], q[1], r * S, r * S / 2, 0, 0, 7); g.fillStyle = fill; g.fill();
+    if (line) { g.strokeStyle = line; g.lineWidth = 2.5 * S; g.stroke(); }
+  }
+  function pin(s, lift) {
+    var q = at(s.x, s.y, 34 + lift), r = 13 * S, end = at(s.x, s.y, lift);
+    g.fillStyle = '#ffc629'; g.beginPath(); g.moveTo(end[0], end[1]); g.lineTo(q[0] - r * .9, q[1] + r * .5); g.arc(q[0], q[1], r, Math.PI * .85, Math.PI * .15); g.closePath(); g.fill();
+    g.fillStyle = '#101a3c'; g.beginPath(); g.arc(q[0], q[1], r * .42, 0, 7); g.fill();
+  }
+
+  var clock = 0;
   function draw() {
-    g.clearRect(0, 0, W, H); g.lineCap = 'round'; g.lineJoin = 'round';
-    g.strokeStyle = colour.road; g.lineWidth = 12; g.beginPath();
-    links.forEach(function (l, n) { l.forEach(function (m) { if (m > n) { var a = at(n), b = at(m); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); } }); });
-    g.stroke();
-    bots.forEach(function (b) {   // planned way
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.drawImage(ground.image, 0, 0, ground.w, ground.h);
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    bots.forEach(function (b) {   // the way each robot plans to take
       if (b.goal === null) return;
-      var p = where(b); g.strokeStyle = b.asked ? '#f2a900' : colour.link; g.globalAlpha = b.asked ? 1 : .45; g.lineWidth = 4; g.beginPath(); g.moveTo(p.x, p.y);
-      if (b.to !== null) { var z = at(b.to); g.lineTo(z.x, z.y); }
-      (b.path[0] === b.to ? b.path.slice(1) : b.to === null ? b.path : []).forEach(function (n) { var q = at(n); g.lineTo(q.x, q.y); });
-      g.stroke(); g.globalAlpha = 1;
+      var p = where(b), way = [at(p.x, p.y)];
+      (b.to !== null && b.path[0] !== b.to ? [b.to] : []).concat(b.path).forEach(function (n) { way.push(at(stops[n].x, stops[n].y)); });
+      g.strokeStyle = b.asked ? '#ffc629' : colour.stop; g.globalAlpha = b.asked ? 1 : .5; g.lineWidth = (b.asked ? 6 : 3) * S;
+      g.beginPath(); way.forEach(function (q, i) { g[i ? 'lineTo' : 'moveTo'](q[0], q[1]); }); g.stroke(); g.globalAlpha = 1;
     });
-    links.forEach(function (_, n) {
-      var a = at(n), who = bots.find(function (b) { return b.goal === n; });
-      g.beginPath(); g.arc(a.x, a.y, who ? 11 : 8, 0, 7); g.fillStyle = who ? (who.asked ? '#ffc629' : colour.link) : colour.bg; g.fill();
-      g.strokeStyle = colour.ink; g.lineWidth = 3; g.stroke();
-      if (n === over) { g.beginPath(); g.arc(a.x, a.y, 17, 0, 7); g.strokeStyle = '#f2a900'; g.stroke(); }
+    stops.forEach(function (s, n) { if (n === over) ring(s, 15, 'rgba(255,198,41,.35)', '#ffc629'); else ring(s, 8, colour.stop); });
+    bots.forEach(function (b) { if (b.goal !== null) ring(stops[b.goal], 11, b.asked ? '#ffc629' : colour.stop, b.asked ? '#101a3c' : null); });
+
+    var order = bots.map(function (b) { var p = where(b); return { b: b, deep: p.x + p.y }; }).sort(function (a, b) { return a.deep - b.deep; }), k = 0;
+    blocks.forEach(function (o) {
+      while (k < order.length && order[k].deep < o.deep) drawBot(order[k++].b);
+      g.drawImage(o.sheet.image, o.sx, o.sy, o.sheet.w, o.sheet.h);
     });
-    bots.forEach(function (b) {
-      var p = where(b), s = gap > 80 ? 1 : .8;
-      g.save(); g.translate(p.x, p.y); g.scale(s, s);
-      g.fillStyle = colour.wheel; box(-19, 10, 12, 12, 6); g.fill(); box(7, 10, 12, 12, 6); g.fill();
-      g.lineWidth = 3; g.strokeStyle = '#101a33';
-      if (b.load) { g.fillStyle = '#d39a5c'; box(-11, -30, 22, 16, 2); g.fill(); g.stroke(); }
-      g.fillStyle = b.asked ? '#ffc629' : '#fff'; box(-25, -16, 50, 32, 10); g.fill(); g.stroke();
-      g.fillStyle = '#101a33'; box(-14, -9, 28, 16, 6); g.fill();
-      g.fillStyle = '#fff'; g.beginPath(); g.arc(-5, -1, 2.6, 0, 7); g.arc(5, -1, 2.6, 0, 7); g.fill();
-      g.restore();
-    });
+    while (k < order.length) drawBot(order[k++].b);
+    bots.forEach(function (b) { if (b.asked) pin(stops[b.goal], 4 + Math.sin(clock / 260) * 3); });
   }
 
   var last = 0, running = false, seen = false, paused = false;
   function frame(now) {
     if (!running) return;
-    var dt = Math.min(now - last, 50); last = now;
+    var dt = Math.min(now - last, 50); last = now; clock += dt;
     bots.forEach(function (b, i) { step(b, i, dt); });
     draw(); requestAnimationFrame(frame);
   }
   function skip(ms) { for (; ms > 0; ms -= 20) bots.forEach(function (b, i) { step(b, i, 20); }); }
-
   function drive() {
     var go = seen && !paused && !still;
     if (go && !running) requestAnimationFrame(function (n) { last = n; frame(n); });
     running = go;
   }
+
   function order(stop) {
     send(stop);
     if (still) {   // no movement: jump to the end of the delivery
@@ -156,13 +285,15 @@
     } else if (paused) pause.click();
   }
 
+  /* ---------- What visitors can do ---------- */
+
   function nearest(e) {
-    var r = cv.getBoundingClientRect(), best = 0, d = 1e9;
-    links.forEach(function (_, n) { var a = at(n), q = Math.hypot(a.x - e.clientX + r.left, a.y - e.clientY + r.top); if (q < d) { d = q; best = n; } });
+    var r = cv.getBoundingClientRect(), best = -1, d = A * .8;
+    stops.forEach(function (s, n) { var a = at(s.x, s.y), q = Math.hypot(a[0] - e.clientX + r.left, (a[1] - e.clientY + r.top) * 1.6); if (q < d) { d = q; best = n; } });
     return best;
   }
-  function hover(stop) { if (stop !== over) { over = stop; if (!running) draw(); } }
-  cv.addEventListener('click', function (e) { order(nearest(e)); });
+  function hover(stop) { if (stop !== over) { over = stop; cv.style.cursor = stop < 0 ? '' : 'pointer'; if (!running) draw(); } }
+  cv.addEventListener('click', function (e) { var n = nearest(e); if (n >= 0) order(n); });
   cv.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') hover(nearest(e)); });
   cv.addEventListener('pointerleave', function () { hover(-1); });
   document.querySelector('.send').addEventListener('click', function () {
@@ -173,13 +304,14 @@
   pause.addEventListener('click', function () {
     paused = !paused; pause.textContent = paused ? 'Play' : 'Pause'; drive();
   });
-  var wide = cv.clientWidth;
-  addEventListener('resize', function () { if (cv.clientWidth !== wide) { wide = cv.clientWidth; setup(); draw(); } });
-  function repaint() { paint(); draw(); }
+
+  var size = cv.clientWidth + 'x' + cv.clientHeight;
+  addEventListener('resize', function () { var now = cv.clientWidth + 'x' + cv.clientHeight; if (now !== size) { size = now; build(); draw(); } });
+  function repaint() { paint(); render(); draw(); }
   new MutationObserver(repaint).observe(document.documentElement, { attributeFilter: ['data-theme'] });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
 
-  paint(); setup(); draw();
-  // Runs only while the map is on screen.
+  paint(); build(); draw();
+  // Runs only while the town is on screen.
   new IntersectionObserver(function (list) { seen = list[list.length - 1].isIntersecting; drive(); }).observe(cv);
 })();

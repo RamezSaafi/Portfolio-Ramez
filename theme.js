@@ -12,7 +12,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var button = document.querySelector('.theme');
-    function label() { button.textContent = isDark() ? 'Light mode' : 'Dark mode'; }
+    function label() { button.setAttribute('aria-label', isDark() ? 'Light mode' : 'Dark mode'); button.title = button.getAttribute('aria-label'); }
     button.hidden = false;
     label();
     system.addEventListener('change', label);
