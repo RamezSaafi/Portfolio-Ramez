@@ -160,74 +160,102 @@
 
   /* ---------- The fleet ---------- */
 
-  // Shortest path that avoids stops held by other robots.
-  function route(from, goal, me, ignore) {
-    var prev = {}, line = [from]; prev[from] = -1;
-    while (line.length) {
-      var n = line.shift();
-      if (n === goal) { var p = []; while (n !== from) { p.unshift(n); n = prev[n]; } return p; }
-      links[n].forEach(function (m) {
-        if (m in prev || (!ignore && held[m] !== undefined && held[m] !== me)) return;
-        prev[m] = n; line.push(m);
+  // A robot: on = the stop it is on, to = the stop it drives to (null when it stands still),
+  // t = how far it is between the two (0 to 1), goal = where it has to go, path = the stops on its way,
+  // rest = milliseconds before it moves again, load = it has a package, asked = a visitor sent it.
+  // held[stop] = the robot that holds this stop.
+
+  function isFree(stop) { return held[stop] === undefined; }
+  function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+
+  // Shortest path from one stop to another (breadth-first search): look at all the stops
+  // one street away, then two streets away, and so on, until the goal is found.
+  // Stops held by other robots are closed, except with throughRobots.
+  function route(start, goal, robotId, throughRobots) {
+    var cameFrom = {}, queue = [start]; cameFrom[start] = -1;
+    while (queue.length) {
+      var stop = queue.shift();
+      if (stop === goal) {   // walk back to the start to get the path
+        var path = [];
+        while (stop !== start) { path.unshift(stop); stop = cameFrom[stop]; }
+        return path;
+      }
+      links[stop].forEach(function (next) {
+        var seen = next in cameFrom, closed = !throughRobots && !isFree(next) && held[next] !== robotId;
+        if (seen || closed) return;
+        cameFrom[next] = stop; queue.push(next);
       });
     }
-    return null;
+    return null;   // no way to get there
   }
 
   function say(words) { text.textContent = words; }
 
+  // A visitor asks for a delivery: the nearest robot without one takes it.
   function send(goal) {
-    var best = null, len = 1e9;
-    bots.forEach(function (b, i) {
-      if (b.asked) return;
-      var p = route(b.on, goal, i, true);
-      if (p && p.length < len) { len = p.length; best = b; }
+    var nearest = null, shortest = Infinity;
+    bots.forEach(function (robot, id) {
+      if (robot.asked) return;
+      var path = route(robot.on, goal, id, true);
+      if (path && path.length < shortest) { shortest = path.length; nearest = robot; }
     });
-    if (!best) { say('All the robots are busy. Try again in a moment.'); return; }
-    if (len === 0) { say('A robot is already there. Choose another stop.'); return; }
-    say('The nearest robot is on its way: ' + len + (len === 1 ? ' stop' : ' stops') + ' to go.');
-    best.goal = goal; best.asked = true; best.load = true; best.path = []; best.rest = 0;
+    if (!nearest) { say('All the robots are busy. Try again in a moment.'); return; }
+    if (shortest === 0) { say('A robot is already there. Choose another stop.'); return; }
+    say('The nearest robot is on its way: ' + shortest + (shortest === 1 ? ' stop' : ' stops') + ' to go.');
+    nearest.goal = goal; nearest.asked = true; nearest.load = true; nearest.path = []; nearest.rest = 0;
   }
 
-  function step(b, i, dt) {
-    if (b.to !== null) {
-      b.t += dt / 760;
-      if (b.t < 1) return;
-      if (held[b.on] === i) delete held[b.on];
-      b.on = b.to; b.to = null; b.t = 0;
-      if (b.on === b.goal) {
-        if (b.asked) { say('Delivered. Choose another stop.'); pops.push({ s: stops[b.on], t: 0 }); }
-        b.goal = null; b.path = []; b.rest = 900; b.load = false; b.asked = false;
-      }
+  // Moves one robot forward by a few milliseconds.
+  function step(robot, id, ms) {
+    if (robot.to !== null) {   // on the way to the next stop
+      robot.t += ms / 760;
+      if (robot.t < 1) return;
+      arrive(robot, id);
     }
-    if (b.rest > 0) { b.rest -= dt; return; }
-    if (b.giveWay) {   // a visitor's delivery needs this stop
-      b.giveWay = false;
-      var out = links[b.on].filter(function (m) { return held[m] === undefined; });
-      if (out.length) { leave(b, i, out[Math.floor(Math.random() * out.length)]); return; }
+    if (robot.rest > 0) { robot.rest -= ms; return; }
+
+    if (robot.giveWay) {   // a visitor's delivery needs this stop
+      robot.giveWay = false;
+      var exits = links[robot.on].filter(isFree);
+      if (exits.length) { leave(robot, id, pick(exits)); return; }
     }
-    if (b.goal === null) {
-      var n = Math.floor(Math.random() * links.length);
-      if (n === b.on || bots.some(function (o) { return o.goal === n || o.on === n; })) return;
-      b.goal = n; b.load = true;
+    if (robot.goal === null) {   // nothing to do: choose a new goal
+      var goal = Math.floor(Math.random() * links.length);
+      if (goal === robot.on || bots.some(function (other) { return other.goal === goal || other.on === goal; })) return;
+      robot.goal = goal; robot.load = true;
     }
-    b.path = route(b.on, b.goal, i, false) || [];
-    var next = b.path[0];
-    if (next === undefined) {   // no free way: step aside, then try again
-      if (b.asked) {   // the robot in front gives way
-        var full = route(b.on, b.goal, i, true), front = full && bots[held[full[0]]];
-        if (front && !front.asked && front.to === null) { front.giveWay = true; front.rest = 0; }
-      }
-      var free = links[b.on].filter(function (m) { return held[m] === undefined; });
-      if (!free.length || Math.random() < .5) { b.rest = 250; return; }
-      next = free[Math.floor(Math.random() * free.length)];
-    }
-    leave(b, i, next);
+    robot.path = route(robot.on, robot.goal, id, false) || [];   // again at every stop, because the others have moved
+    var next = robot.path[0];
+    if (next === undefined) next = stepAside(robot, id);
+    if (next !== undefined) leave(robot, id, next);
   }
 
-  function leave(b, i, next) {   // hold the next stop, then turn to it
-    held[next] = i; b.to = next;
-    b.dir = stops[next].x !== stops[b.on].x ? (stops[next].x > stops[b.on].x ? 'x' : '-x') : (stops[next].y > stops[b.on].y ? 'y' : '-y');
+  // Leaves a stop: hold the next one first, so no other robot can take it.
+  function leave(robot, id, next) {
+    held[next] = id; robot.to = next;
+    var from = stops[robot.on], to = stops[next];
+    if (to.x !== from.x) robot.dir = to.x > from.x ? 'x' : '-x';
+    else robot.dir = to.y > from.y ? 'y' : '-y';
+  }
+
+  // Reaches the next stop: only now can another robot use the old one.
+  function arrive(robot, id) {
+    if (held[robot.on] === id) delete held[robot.on];
+    robot.on = robot.to; robot.to = null; robot.t = 0;
+    if (robot.on !== robot.goal) return;
+    if (robot.asked) { say('Delivered. Choose another stop.'); pops.push({ s: stops[robot.on], t: 0 }); }
+    robot.goal = null; robot.path = []; robot.rest = 900; robot.load = false; robot.asked = false;
+  }
+
+  // No free way: returns a free stop next to the robot, or nothing if it is better to wait.
+  function stepAside(robot, id) {
+    if (robot.asked) {   // ask the robot in front to give way
+      var path = route(robot.on, robot.goal, id, true), front = path && bots[held[path[0]]];
+      if (front && !front.asked && front.to === null) { front.giveWay = true; front.rest = 0; }
+    }
+    var exits = links[robot.on].filter(isFree);
+    if (!exits.length || Math.random() < .5) { robot.rest = 250; return; }
+    return pick(exits);
   }
 
   function where(b) {
@@ -322,8 +350,7 @@
   cv.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') hover(nearest(e)); });
   cv.addEventListener('pointerleave', function () { hover(-1); });
   function anyStop() {
-    var free = links.map(function (_, n) { return n; }).filter(function (n) { return held[n] === undefined; });
-    return free[Math.floor(Math.random() * free.length)];
+    return pick(links.map(function (_, stop) { return stop; }).filter(isFree));
   }
   document.querySelector('.send').addEventListener('click', function () { order(anyStop()); });
   pause.hidden = still;
