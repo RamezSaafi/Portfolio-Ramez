@@ -29,6 +29,7 @@ HTML, CSS and JavaScript, with no framework and no build step.
 | `fleet.js` | The town and the robots: drawing, routes, and one robot at a time per stop |
 | `site.js` | Menu, project screens, skills by project, the rusty-detect race and the copy button |
 | `theme.js` | Light and dark mode |
+| `test/fleet.test.js` | Checks the rules of the robots |
 
 The fonts are Gabarito and Figtree, loaded from [Bunny Fonts](https://fonts.bunny.net).
 
@@ -39,3 +40,13 @@ python -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+## Test the robots
+
+With Node.js 20 or newer:
+
+```
+node --test
+```
+
+It runs the robots for ten simulated minutes on five screen sizes. It fails if two robots use the same stop, if a robot leaves the streets, or if a delivery takes more than two minutes.
