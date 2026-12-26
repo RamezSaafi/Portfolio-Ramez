@@ -9,6 +9,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
+  <script src="fleet.js" defer></script>
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -26,36 +27,22 @@
     <button class="theme" type="button" hidden>Dark mode</button>
   </header>
 
-  <div class="wrap hello">
-    <h1>Hi, I'm Ramez.</h1>
-    <p class="lead">I'm a full-stack developer. I build web and mobile apps, from the database to the screen, and I've connected some of them to real robots.</p>
-    <p class="actions">
-      <a class="button" href="#projects">See my projects</a>
-      <a class="button plain" href="https://github.com/RamezSaafi">GitHub</a>
-      <a class="button plain" href="https://www.linkedin.com/in/ramez-saafi-b21750a1">LinkedIn</a>
-    </p>
-  </div>
-
-  <div class="road">
-    <div class="driver">
-      <p class="bubble" aria-live="polite">Hi! Click me.</p>
-      <button class="robot" type="button" aria-label="Talk to the robot">
-        <svg viewBox="0 0 250 226" width="250" height="226" aria-hidden="true">
-          <g class="body">
-            <rect x="62" y="6" width="96" height="60" rx="4" fill="#d39a5c" stroke="#14161c" stroke-width="6"/>
-            <path d="M110 6v60" stroke="#f1d3ac" stroke-width="14"/>
-            <path d="M200 66V34" stroke="#14161c" stroke-width="6"/>
-            <circle class="lamp" cx="200" cy="28" r="9" fill="#ff5a36" stroke="#14161c" stroke-width="5"/>
-            <rect x="20" y="64" width="210" height="112" rx="28" fill="#fff" stroke="#14161c" stroke-width="6"/>
-            <path d="M44 100h30M44 120h30M44 140h30" stroke="#2340e0" stroke-width="8" stroke-linecap="round"/>
-            <rect x="98" y="84" width="114" height="68" rx="20" fill="#14161c"/>
-            <g class="eyes" fill="#ffc629"><circle cx="134" cy="112" r="11"/><circle cx="178" cy="112" r="11"/></g>
-            <path d="M144 134q12 8 24 0" fill="none" stroke="#ffc629" stroke-width="5" stroke-linecap="round"/>
-          </g>
-          <g class="wheel"><circle cx="72" cy="188" r="31" fill="#14161c"/><circle cx="72" cy="188" r="14" fill="#fff"/><path d="M72 162v52M46 188h52" stroke="#6b7180" stroke-width="5"/></g>
-          <g class="wheel"><circle cx="178" cy="188" r="31" fill="#14161c"/><circle cx="178" cy="188" r="14" fill="#fff"/><path d="M178 162v52M152 188h52" stroke="#6b7180" stroke-width="5"/></g>
-        </svg>
-      </button>
+  <div class="wrap first">
+    <div>
+      <h1>Hi, I'm Ramez.</h1>
+      <p class="lead">I'm a full-stack developer. I build web and mobile apps, from the database to the screen, and I've connected some of them to real robots.</p>
+      <p class="actions">
+        <a class="button main" href="#projects">See my projects</a>
+        <a class="button" href="https://github.com/RamezSaafi">GitHub</a>
+        <a class="button" href="https://www.linkedin.com/in/ramez-saafi-b21750a1">LinkedIn</a>
+      </p>
+    </div>
+    <div class="map">
+      <canvas role="img" aria-label="A small fleet of robots that deliver packages on a map without crashing into each other"></canvas>
+      <div class="key">
+        <button type="button">Send a robot</button>
+        <p>Or choose any stop. The robots share the paths without crashing.</p>
+      </div>
     </div>
   </div>
 </div>
@@ -74,7 +61,7 @@
   <section id="projects" class="wrap">
     <h2>Projects</h2>
 
-    <article class="panel blue">
+    <article class="project">
       <div class="text">
         <h3>TwinswHeel</h3>
         <p>TwinswHeel makes robots that carry goods on their own. I was part of the team that builds the web platform to manage them.</p>
@@ -87,19 +74,19 @@
           <path d="M60 290V90H240V200H410V60"/><path d="M60 290H240V200M240 90H410M240 290H410V200"/>
         </g>
         <path d="M60 290V90H240V200H410V60" fill="none" stroke="#ffc629" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/>
-        <g fill="#2340e0" stroke="#fff" stroke-width="6"><circle cx="60" cy="290" r="14"/><circle cx="60" cy="90" r="14"/><circle cx="240" cy="90" r="14"/><circle cx="240" cy="200" r="14"/><circle cx="410" cy="200" r="14"/><circle cx="240" cy="290" r="14"/><circle cx="410" cy="290" r="14"/></g>
+        <g fill="#1f3fd6" stroke="#fff" stroke-width="6"><circle cx="60" cy="290" r="14"/><circle cx="60" cy="90" r="14"/><circle cx="240" cy="90" r="14"/><circle cx="240" cy="200" r="14"/><circle cx="410" cy="200" r="14"/><circle cx="240" cy="290" r="14"/><circle cx="410" cy="290" r="14"/></g>
         <circle cx="410" cy="60" r="20" fill="#ffc629" stroke="#fff" stroke-width="6"/>
         <g class="trip" style="offset-path:path('M60 290V90H240V200H410V60')">
-          <g transform="translate(-34 -34)" stroke="#14161c" stroke-width="4">
+          <g transform="translate(-34 -34)" stroke="#101a33" stroke-width="4">
             <rect x="16" y="0" width="26" height="18" rx="2" fill="#d39a5c"/><rect x="4" y="16" width="60" height="34" rx="10" fill="#fff"/>
-            <rect x="28" y="23" width="30" height="19" rx="6" fill="#14161c"/><circle cx="17" cy="54" r="8" fill="#14161c"/><circle cx="51" cy="54" r="8" fill="#14161c"/>
+            <rect x="28" y="23" width="30" height="19" rx="6" fill="#101a33"/><circle cx="17" cy="54" r="8" fill="#101a33"/><circle cx="51" cy="54" r="8" fill="#101a33"/>
             <g fill="#ffc629" stroke="none"><circle cx="38" cy="32" r="3.5"/><circle cx="49" cy="32" r="3.5"/></g>
           </g>
         </g>
       </svg>
     </article>
 
-    <article class="panel rust">
+    <article class="project">
       <div class="text">
         <h3>rusty-detect</h3>
         <p>Finds passwords and API keys in code before they reach GitHub.</p>
@@ -118,7 +105,7 @@
       </div>
     </article>
 
-    <article class="panel green">
+    <article class="project">
       <div class="text">
         <h3>CargoPilot</h3>
         <p>A platform for transport companies. I built the API, the admin website and the driver's mobile app on my own, with live GPS tracking.</p>
@@ -131,34 +118,34 @@
         <path d="M-20 155H130Q155 155 155 180V180Q155 200 180 200H310Q335 200 335 175V-20" fill="none" stroke="#ffc629" stroke-width="4" stroke-dasharray="14 12"/>
         <g class="trip slowtrip" style="offset-path:path('M-20 155H130Q155 155 155 180V180Q155 200 180 200H310Q335 200 335 175V-20')">
           <circle class="ping" r="34" fill="#ffc629"/>
-          <g transform="translate(-34 -26)" stroke="#14161c" stroke-width="4"><rect x="0" y="0" width="44" height="38" rx="4" fill="#fff"/><path d="M44 12h14l10 13v13H44z" fill="#ff5a36"/><circle cx="15" cy="42" r="8" fill="#14161c"/><circle cx="53" cy="42" r="8" fill="#14161c"/></g>
+          <g transform="translate(-34 -26)" stroke="#101a33" stroke-width="4"><rect x="0" y="0" width="44" height="38" rx="4" fill="#fff"/><path d="M44 12h14l10 13v13H44z" fill="#ff5a36"/><circle cx="15" cy="42" r="8" fill="#101a33"/><circle cx="53" cy="42" r="8" fill="#101a33"/></g>
         </g>
       </svg>
     </article>
 
     <ul class="cards">
-      <li class="pink">
+      <li>
         <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 10h36v24H20l-9 9v-9H6z"/><path d="M28 40h30v15h-5v7l-8-7H28z" class="fill"/></svg>
         <h3>Chat app</h3>
         <p>Private and group chats, with voice and video calls.</p>
         <p class="stack">React Native, Firebase, WebRTC</p>
         <p class="links"><a href="https://github.com/RamezSaafi/RamezSaafiWhatsApp">See the code</a></p>
       </li>
-      <li class="mint">
+      <li>
         <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 13h50v44H7zM7 26h50M20 6v13M44 6v13"/><path d="M32 32v18M23 41h18" class="cross"/></svg>
         <h3>PsyCare</h3>
         <p>Patients book medical appointments, and doctors manage them. Made during my internship at Proxym-IT.</p>
         <p class="stack">Spring Boot, React Native</p>
         <p class="links"><a href="https://github.com/RamezSaafi/PsyCare-backend">API code</a> <a href="https://github.com/RamezSaafi/PsyCare-frontend">App code</a></p>
       </li>
-      <li class="lilac">
+      <li>
         <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 6h34l10 10v42H10z"/><path d="M19 27l5 5 9-10M19 45l5 5 9-10M40 28h7M40 46h7"/></svg>
         <h3>jobbot</h3>
         <p>Collects job posts and scores them with rules and a local AI model.</p>
         <p class="stack">Python, SQLite, Ollama</p>
         <p class="links"><a href="https://github.com/RamezSaafi/jobbot">See the code</a></p>
       </li>
-      <li class="sky">
+      <li>
         <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 59S11 39 11 25a21 21 0 0 1 42 0c0 14-21 34-21 34z"/><circle cx="32" cy="25" r="8" class="fill"/></svg>
         <h3>FriendMapper</h3>
         <p>Shares your location with a friend for one hour, only if you accept.</p>
@@ -170,7 +157,6 @@
 
   <section id="skills" class="skills">
     <h2 class="wrap">Skills</h2>
-    <div class="belt" aria-hidden="true"><div class="parcels"></div></div>
     <dl class="wrap groups">
       <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, Java, Rust, PHP, C/C++</dd></div>
       <div><dt>Web and mobile</dt><dd>Angular, React, Next.js, React Native, Flutter, Tailwind CSS</dd></div>
