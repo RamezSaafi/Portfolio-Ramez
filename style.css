@@ -1,3 +1,10 @@
+/* The fonts. They are listed here, so the page never waits for another server before it shows the text. */
+@font-face { font-family: Gabarito; font-weight: 700; font-display: swap; src: url(https://fonts.bunny.net/gabarito/files/gabarito-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: Gabarito; font-weight: 800; font-display: swap; src: url(https://fonts.bunny.net/gabarito/files/gabarito-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: Figtree; font-weight: 400; font-display: swap; src: url(https://fonts.bunny.net/figtree/files/figtree-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Figtree; font-weight: 600; font-display: swap; src: url(https://fonts.bunny.net/figtree/files/figtree-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: Figtree; font-weight: 700; font-display: swap; src: url(https://fonts.bunny.net/figtree/files/figtree-latin-700-normal.woff2) format("woff2"); }
+
 /* Arial, resized to the same width as the real fonts, so the page doesn't jump when they arrive */
 @font-face { font-family: "Head before"; font-weight: 700 800; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 94.5%; ascent-override: 99.5%; descent-override: 27.5%; line-gap-override: 0%; }
 @font-face { font-family: "Text before"; font-weight: 400; src: local("Arial"), local("ArialMT"); size-adjust: 100.8%; ascent-override: 94.2%; descent-override: 24.8%; line-gap-override: 0%; }
