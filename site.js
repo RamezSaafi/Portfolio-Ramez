@@ -54,6 +54,24 @@
     addEventListener('scroll', move, { passive: true }); addEventListener('resize', move); move();
   }
 
+  // Choose a project to mark the skills it used
+  var pick = document.querySelector('.pick');
+  if (pick) {
+    var picks = pick.querySelectorAll('button'), skills = document.querySelectorAll('.skills li');
+    pick.hidden = false;
+    picks.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var on = b.getAttribute('aria-pressed') !== 'true', used = on ? b.dataset.used.split('|') : [];
+        picks.forEach(function (o) { o.setAttribute('aria-pressed', on && o === b); });
+        skills.forEach(function (s) {
+          s.classList.toggle('used', used.indexOf(s.textContent) > -1);
+          s.classList.toggle('other', on && used.indexOf(s.textContent) < 0);
+        });
+        pick.querySelector('.heard').textContent = on ? b.textContent + ': ' + used.join(', ') : '';
+      });
+    });
+  }
+
   // Copy the email address
   var copy = document.querySelector('.copy');
   if (navigator.clipboard) {
