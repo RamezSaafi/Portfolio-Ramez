@@ -172,6 +172,12 @@ h2 + .project { margin-top: 44px; }
 .solo { display: block; }
 .solo .screens { padding: 28px 0 0 28px; }
 
+.next { display: grid; gap: 20px; justify-items: start; margin-top: 88px; }
+.next .on { position: relative; display: grid; gap: 4px; width: 100%; padding: 36px 104px 36px 40px; border-radius: 28px; background: var(--tint); color: var(--ink); text-decoration: none; }
+.next b { font: 800 clamp(1.75rem, 4vw, 2.75rem)/1.1 var(--head); }
+.next svg { position: absolute; right: 36px; top: 50%; width: 44px; margin-top: -22px; color: var(--link); transition: transform .2s; }
+.next .on:hover svg { transform: translateX(8px); }
+
 .more { font-size: 1.75rem; margin-top: clamp(48px, 6vw, 80px); }
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 56px; margin-top: 32px; }
 .cards li { display: grid; grid-template-columns: 132px 1fr; column-gap: 28px; align-content: start; }
@@ -236,7 +242,6 @@ td b { color: var(--link); }
 .steps li:last-child::after { background: var(--ink); border-color: var(--yellow); }
 .steps b { display: block; font: 700 1.5rem var(--head); margin-bottom: 4px; }
 .note { margin-top: 28px; color: var(--soft); }
-.note a { font-weight: 700; display: inline-block; padding-block: 4px; }
 
 /* Contact */
 .contact { margin-top: clamp(88px, 11vw, 160px); background: var(--hero); color: #fff; overflow: hidden; }
@@ -333,7 +338,7 @@ td b { color: var(--link); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
   .trip { offset-distance: 50%; }
   .arrive { offset-distance: 100%; }
 }
