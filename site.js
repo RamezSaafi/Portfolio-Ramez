@@ -37,7 +37,7 @@
     var watch = new IntersectionObserver(function (list) {
       list.forEach(function (item) { item.target.classList.toggle('play', item.isIntersecting); });
     }, { threshold: .3 });
-    document.querySelectorAll('svg.scene, svg.letter').forEach(function (s) { watch.observe(s); });
+    document.querySelectorAll('svg.scene, svg.letter, .asks svg').forEach(function (s) { watch.observe(s); });
   }
 
   // A robot drives down the road of the experience section while the page scrolls
